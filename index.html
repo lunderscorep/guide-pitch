@@ -1713,6 +1713,8 @@
   #slide-1 { position: fixed; inset: 0; min-height: 0; height: 100%; padding: 16px 5% !important; justify-content: center; transition: opacity .5s ease, visibility .5s; }
   #slide-1 .phone-container { margin-bottom: 0; }
   body:not(.in-hero) #slide-1 { opacity: 0; visibility: hidden; pointer-events: none; }
+  /* l'avvio sbiadito resta sopra al contenuto: non deve prendersi il dito */
+  .boot-screen { pointer-events: none; }
   .app-scroll-wrapper { position: fixed; inset: 0; height: auto; transition: opacity .5s ease, visibility .5s; }
   body.in-hero .app-scroll-wrapper { opacity: 0; visibility: hidden; pointer-events: none; }
   .app-device-sticky { position: absolute; inset: 0; height: auto; }
@@ -1754,9 +1756,9 @@
   #tap-overlay > div { opacity: 1 !important; animation: none !important; }
   @media (max-width: 600px) {
     #slide-1 { padding: 0 !important; min-height: 0; height: 100%; }
-    #slide-1 > div:not(.phone-wrapper) { display: none; }
+    #slide-1 > div:not(.phone-wrapper):not(.invito) { display: none; }
     .phone-wrapper, .phone-container, .app-device-frame { height: 100% !important; }
-    .phone-ui { padding-bottom: 64px !important; }
+    .phone-ui { padding-bottom: 56px !important; overflow: hidden !important; }
     .audio-btn { top: 38px; bottom: auto; left: auto; right: 12px; padding: 6px 10px; font-size: 10px; }
     .ph-status span:last-child { visibility: hidden; }
     .invito { bottom: 18px; }
@@ -2244,7 +2246,7 @@
   const scorrevole = () => corrente === 0 ? document.querySelector('.phone-ui') : pagine[corrente - 1];
   const resto = (el, verso) => verso > 0 ? el.scrollHeight - el.clientHeight - el.scrollTop : el.scrollTop;
   const scorre = el => /auto|scroll/.test(getComputedStyle(el).overflowY);
-  const haTesto = verso => { const el = scorrevole(); return scorre(el) && resto(el, verso) > 3; };
+  const haTesto = verso => { if (corrente === 0) return false; const el = scorrevole(); return scorre(el) && resto(el, verso) > 3; };
 
   function segnala() { continua.classList.toggle('si', corrente > 0 && resto(scorrevole(), 1) > 8); }
 
@@ -2325,25 +2327,34 @@
     if (Math.abs(somma) >= 24) { vai(corrente + verso); blocca(t); }
   }, { passive: false });
 
-  // --- dito
+  // --- dito: se il testo della schermata non si muove davvero, il gesto cambia schermata
   let tocco = null;
   document.addEventListener('touchstart', e => {
-    tocco = e.touches.length === 1 ? { x: e.touches[0].clientX, y: e.touches[0].clientY, su: haTesto(-1), giu: haTesto(1) } : null;
     fermaTesto();
+    const el = scorrevole();
+    tocco = e.touches.length === 1 ? { x: e.touches[0].clientX, y: e.touches[0].clientY, dx: 0, dy: 0, el, da: el.scrollTop, su: haTesto(-1), giu: haTesto(1), schermata: corrente } : null;
   }, { passive: true });
   document.addEventListener('touchmove', e => {
-    if (!tocco || e.touches.length !== 1) return;
-    const dy = tocco.y - e.touches[0].clientY;
-    if (e.cancelable && !(dy > 0 ? tocco.giu : tocco.su)) e.preventDefault();
+    if (e.touches.length !== 1) { tocco = null; return; }
+    if (!tocco) return;
+    tocco.dy = tocco.y - e.touches[0].clientY;
+    tocco.dx = tocco.x - e.touches[0].clientX;
+    if (avviato && e.cancelable && !(tocco.dy > 0 ? tocco.giu : tocco.su)) e.preventDefault();
   }, { passive: false });
-  document.addEventListener('touchend', e => {
-    if (!tocco || !avviato) return;
-    const dy = tocco.y - e.changedTouches[0].clientY, dx = tocco.x - e.changedTouches[0].clientX;
-    if (Math.abs(dy) > 40 && Math.abs(dy) > Math.abs(dx) && !(dy > 0 ? tocco.giu : tocco.su)) vai(corrente + Math.sign(dy));
-    else if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) vai(corrente + Math.sign(dx));
+  function finito(annullato) {
+    const g = tocco;
     tocco = null;
-  });
-  document.addEventListener('touchcancel', () => { tocco = null; });
+    if (!g || !avviato) return;
+    const ax = Math.abs(g.dx), ay = Math.abs(g.dy), verso = Math.sign(g.dy);
+    const testo = verso > 0 ? g.giu : g.su;
+    const cambia = passo => { if (corrente === g.schermata) vai(corrente + passo); };
+    if (ay > 30 && ay > ax && !testo) return cambia(verso);
+    if (!annullato && ax > 60 && ax > ay * 1.5) return cambia(Math.sign(g.dx));
+    // il browser ha preso il gesto per scorrere: controllo che il testo si sia mosso
+    if (testo && (annullato || ay > 30)) setTimeout(() => { if (!tocco && Math.abs(g.el.scrollTop - g.da) < 2 && ay >= ax) cambia(verso); }, 350);
+  }
+  document.addEventListener('touchend', () => finito(false));
+  document.addEventListener('touchcancel', () => finito(true));
 
   // --- tastiera e telecomando per presentazioni
   document.addEventListener('keydown', e => {
@@ -2396,6 +2407,10 @@
     const piccolo = innerWidth <= 600;
     tel.style.zoom = piccolo ? '' : Math.min(1.6, (innerHeight - 150) / 720);
     const alto = innerHeight - 40, z = Math.max(1, Math.min(1.6, alto / 780));
+    // l'apertura sta sempre tutta in una schermata, anche sui telefoni bassi
+    const ui = document.querySelector('.phone-ui');
+    ui.style.zoom = '';
+    if (piccolo) for (let k = 0.97; k > 0.5 && ui.scrollHeight > ui.clientHeight + 1; k -= 0.03) ui.style.zoom = k;
     app.style.zoom = piccolo ? '' : z;
     app.style.height = piccolo ? '' : Math.min(780, alto / z) + 'px';
     segnala();
