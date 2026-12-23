@@ -1,0 +1,2659 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GUIDE — Pitch Deck</title>
+<meta name="robots" content="noindex, nofollow">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg: #0A0A0A;
+    --bgCard: #141414;
+    --bgLight: #1A1A1A;
+    --white: #ffffff;
+    --gray: #888888;
+    --grayLight: #BBBBBB;
+    --grayDark: #666666;
+    --blue: #4A9EFF;
+    --red: #FF6B6B;
+    --green: #51CF66;
+    --yellow: #FFD43B;
+    --purple: #CC5DE8;
+    --grayMed: #868E96;
+    --ig: #E1306C;
+    --yt: #FF0000;
+    --tk: #69C9D0;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--white);
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* ===== NAV ===== */
+  .nav {
+    position: fixed;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .nav a {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #ffffff15;
+    display: block;
+    transition: all 0.3s;
+    border: 1px solid transparent;
+  }
+  .nav a:hover, .nav a.active {
+    background: var(--blue);
+    border-color: var(--blue);
+    box-shadow: 0 0 8px rgba(74, 158, 255, 0.4);
+  }
+
+  /* ===== SLIDE BASE ===== */
+  .slide {
+    min-height: 100vh;
+    padding: 80px 10%;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border-bottom: 1px solid #ffffff08;
+  }
+
+  .slide-number {
+    position: absolute;
+    top: 30px;
+    left: 10%;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: #ffffff50;
+    letter-spacing: 3px;
+  }
+
+  .top-line {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+  }
+
+  .section-label {
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  .section-subtitle {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    color: var(--grayLight);
+    font-style: italic;
+    margin-bottom: 40px;
+  }
+
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    font-weight: 700;
+    line-height: 1.4;
+    margin-bottom: 16px;
+  }
+
+  p.body-text {
+    font-size: 15px;
+    color: var(--gray);
+    line-height: 1.7;
+    max-width: 700px;
+  }
+
+  /* ===== CARDS ===== */
+  .card {
+    background: var(--bgCard);
+    border-radius: 12px;
+    padding: 28px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+  }
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+  }
+  .card-blue::before { background: var(--blue); }
+  .card-red::before { background: var(--red); }
+  .card-green::before { background: var(--green); }
+  .card-yellow::before { background: var(--yellow); }
+  .card-purple::before { background: var(--purple); }
+  .card-gray::before { background: var(--grayMed); }
+  .card-ig::before { background: var(--ig); }
+  .card-yt::before { background: var(--yt); }
+  .card-tk::before { background: var(--tk); }
+
+  .card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  .card .card-role {
+    font-size: 12px;
+    font-weight: 500;
+    margin-bottom: 12px;
+  }
+
+  .card p {
+    font-size: 13px;
+    color: var(--grayLight);
+    line-height: 1.6;
+  }
+
+  .card .parallel {
+    font-size: 11px;
+    color: var(--grayDark);
+    font-style: italic;
+    margin-top: 12px;
+  }
+
+  /* Grid layouts */
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .grid-4-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+
+  /* ===== SCROLL REVEAL ===== */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+
+  /* ===== SLIDE 1 — TITLE ===== */
+  #slide-1 {
+    text-align: center;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .title-phone {
+    width: 280px;
+    height: 560px;
+    position: relative;
+    margin: 0 auto;
+  }
+
+  /* Boot big title — GUIDE as app name */
+  .boot-logo-big {
+    font-family: 'Playfair Display', serif;
+    font-size: 64px;
+    font-weight: 700;
+    letter-spacing: 12px;
+    color: var(--blue);
+    opacity: 0;
+    animation: bootTitleIn 1.5s ease forwards 0.5s;
+  }
+
+  .boot-tagline {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: rgba(74,158,255,0.35);
+    margin-top: 10px;
+    opacity: 0;
+    animation: fadeIn 0.6s ease forwards 1.0s;
+  }
+
+  /* Header GUIDE title inside UI */
+  .ph-guide-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 34px;
+    font-weight: 700;
+    letter-spacing: 7px;
+    color: var(--blue);
+    opacity: 0;
+    animation: slideReveal 0.6s ease forwards 4.6s;
+  }
+
+  .genre-label {
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 6px;
+    color: var(--blue);
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards;
+    animation-delay: 5.2s;
+  }
+
+  .orwell-ref {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    color: var(--grayDark);
+    font-style: italic;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards;
+    animation-delay: 5.5s;
+    margin-top: 20px;
+  }
+
+  .author-line {
+    font-size: 15px;
+    color: var(--grayDark);
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards;
+    animation-delay: 5.8s;
+    margin-top: 8px;
+  }
+
+  /* Phone boot animation */
+  .phone-container {
+    width: 360px;
+    height: 720px;
+    background: #0A0A0F;
+    border-radius: 40px;
+    border: 2px solid #1a1a25;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 0 80px rgba(74, 158, 255, 0.08);
+    margin: 0 auto 30px;
+    transition: opacity 0.5s ease;
+  }
+
+  /* Boot elements */
+  .boot-screen {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 5;
+    animation: bootOut 0.8s ease forwards;
+    animation-delay: 4s;
+  }
+
+  /* old boot-logo removed — replaced by boot-logo-big */
+
+  .boot-line-anim {
+    width: 50px;
+    height: 1px;
+    background: var(--blue);
+    margin-top: 16px;
+    transform: scaleX(0);
+    animation: scaleIn 0.8s ease forwards 1.2s;
+  }
+
+  .boot-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 8px;
+    color: rgba(74,158,255,0.4);
+    margin-top: 12px;
+    opacity: 0;
+    animation: fadeIn 0.4s ease forwards 1.8s;
+  }
+
+  .boot-bar {
+    width: 100px;
+    height: 2px;
+    background: #ffffff10;
+    margin-top: 10px;
+    border-radius: 1px;
+    overflow: hidden;
+    opacity: 0;
+    animation: fadeIn 0.3s ease forwards 2s;
+  }
+
+  .boot-bar-fill {
+    height: 100%;
+    background: var(--blue);
+    width: 0%;
+    animation: fillBar 1.5s ease forwards 2.2s;
+  }
+
+  /* Phone UI */
+  .phone-ui {
+    position: absolute;
+    inset: 0;
+    padding: 48px 22px 22px;
+    opacity: 0;
+    animation: fadeIn 0.8s ease forwards 4.3s;
+  }
+
+  .ph-status {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: #ffffff50;
+    font-weight: 600;
+    margin-bottom: 14px;
+  }
+
+  .ph-header {
+    opacity: 0;
+    transform: translateY(10px);
+    animation: slideReveal 0.5s ease forwards 4.6s;
+  }
+
+  .ph-guide-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: rgba(74,158,255,0.5);
+  }
+
+  .ph-greeting {
+    font-size: 20px;
+    font-weight: 600;
+    margin-top: 6px;
+  }
+
+  .ph-greeting span { color: var(--blue); }
+
+  .ph-sub {
+    font-size: 11px;
+    color: #ffffff35;
+    margin-top: 3px;
+  }
+
+  /* Phone eye */
+  .ph-eye-wrap {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 200px;
+    position: relative;
+    opacity: 0;
+    animation: fadeIn 0.6s ease forwards 5s;
+  }
+
+  .ph-eye-glow {
+    position: absolute;
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(74,158,255,0.06), transparent 70%);
+    animation: pulse 3s ease-in-out infinite;
+  }
+
+  .ph-eye-outer {
+    width: 155px;
+    height: 155px;
+    border-radius: 50%;
+    border: 1px solid rgba(74,158,255,0.12);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    animation: spinSlow 20s linear infinite;
+  }
+
+  .ph-eye-ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid rgba(74,158,255,0.15);
+  }
+  .ph-eye-ring-1 { width: 130px; height: 130px; animation: pulse 3s ease-in-out infinite; }
+  .ph-eye-ring-2 { width: 108px; height: 108px; border-style: dashed; border-color: rgba(74,158,255,0.1); animation: spinReverse 15s linear infinite; }
+
+  .ph-iris {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #4A9EFF, #1a3a6e, #0d1b33);
+    box-shadow: 0 0 25px rgba(74,158,255,0.3);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    animation: irisBeat 2s ease-in-out infinite;
+  }
+
+  .ph-pupil {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #050508;
+    position: relative;
+  }
+
+  .ph-pupil::after {
+    content: '';
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--blue);
+    top: 2px;
+    left: 3px;
+    opacity: 0.8;
+  }
+
+  /* Data text floating */
+  .ph-data-stream {
+    position: absolute;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 8px;
+    color: rgba(74,158,255,0.25);
+    white-space: nowrap;
+    animation: dataScroll 8s linear infinite;
+  }
+  .ph-data-stream:nth-child(2) { top: 15%; animation-delay: -2s; animation-duration: 10s; }
+  .ph-data-stream:nth-child(3) { bottom: 15%; animation-delay: -4s; animation-duration: 7s; }
+
+  /* Phone metrics */
+  .ph-metrics {
+    display: flex;
+    gap: 8px;
+    margin-top: 10px;
+  }
+
+  .ph-metric {
+    flex: 1;
+    background: #ffffff06;
+    border: 1px solid #ffffff0a;
+    border-radius: 10px;
+    padding: 10px;
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  .ph-metric:nth-child(1) { animation: slideReveal 0.4s ease forwards 5.5s; }
+  .ph-metric:nth-child(2) { animation: slideReveal 0.4s ease forwards 5.7s; }
+  .ph-metric:nth-child(3) { animation: slideReveal 0.4s ease forwards 5.9s; }
+
+  .ph-metric-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 8px;
+    letter-spacing: 1px;
+    color: #ffffff25;
+    text-transform: uppercase;
+  }
+
+  .ph-metric-val {
+    font-size: 20px;
+    font-weight: 700;
+    margin-top: 3px;
+  }
+
+  .ph-metric-change {
+    font-size: 10px;
+    color: var(--green);
+    margin-top: 2px;
+  }
+
+  /* Phone notifications */
+  .ph-notif {
+    margin-top: 10px;
+    background: rgba(74,158,255,0.08);
+    border: 1px solid rgba(74,158,255,0.2);
+    border-radius: 10px;
+    padding: 10px 12px;
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+    opacity: 0;
+    transform: translateY(15px);
+    animation: slideReveal 0.5s cubic-bezier(0.34,1.56,0.64,1) forwards 6.8s;
+  }
+
+  .ph-notif-icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: rgba(74,158,255,0.15);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 13px;
+    flex-shrink: 0;
+  }
+
+  .ph-notif-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: #ffffffcc;
+  }
+
+  .ph-notif-body {
+    font-size: 11px;
+    color: #ffffff45;
+    margin-top: 3px;
+  }
+
+  .ph-notif-body .hl { color: var(--green); font-weight: 600; }
+
+  .ph-notif-2 {
+    margin-top: 6px;
+    background: rgba(255,107,107,0.05);
+    border: 1px solid rgba(255,107,107,0.15);
+    border-radius: 10px;
+    padding: 10px 12px;
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+    opacity: 0;
+    transform: translateY(15px);
+    animation: slideReveal 0.5s cubic-bezier(0.34,1.56,0.64,1) forwards 8.5s;
+  }
+
+  .ph-notif-2 .ph-notif-title { color: rgba(255,107,107,0.85); }
+
+  .cursor-blink {
+    display: inline-block;
+    width: 1px;
+    height: 9px;
+    background: var(--blue);
+    vertical-align: middle;
+    animation: blink 0.8s step-end infinite;
+  }
+
+  /* Credits inside phone */
+  .ph-credits {
+    margin-top: 14px;
+    text-align: center;
+    opacity: 0;
+    animation: fadeIn 0.8s ease forwards 9.5s;
+  }
+
+  .ph-credits-line {
+    width: 40px;
+    height: 1px;
+    background: #ffffff15;
+    margin: 0 auto 8px;
+  }
+
+  .ph-credits-orwell {
+    font-family: 'Playfair Display', serif;
+    font-size: 10px;
+    color: #ffffff80;
+    font-style: italic;
+    line-height: 1.4;
+  }
+
+  .ph-credits-author {
+    font-size: 9px;
+    color: #ffffff65;
+    margin-top: 3px;
+  }
+
+  /* ===== SCROLL-IN-PHONE SYSTEM ===== */
+  .app-scroll-wrapper {
+    position: relative;
+    height: 2400vh; /* 12 pages × 200vh scroll room — slower paging */
+  }
+
+  .app-device-sticky {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 50;
+  }
+
+  .app-device-frame {
+    width: 400px;
+    height: 85vh;
+    max-height: 780px;
+    background: #0A0A0F;
+    border-radius: 36px;
+    border: 2px solid #1a1a25;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 0 60px rgba(74, 158, 255, 0.06);
+    opacity: 0;
+    transition: opacity 0.6s ease;
+  }
+  .app-device-frame.visible {
+    opacity: 1;
+  }
+
+  .app-frame-status {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: #ffffff40;
+    font-weight: 600;
+    padding: 14px 24px 8px;
+    z-index: 5;
+    background: linear-gradient(180deg, #0A0A0F 60%, transparent);
+    animation: statusFlicker 12s ease-in-out infinite;
+  }
+
+  .app-page-counter {
+    position: absolute;
+    top: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    color: #ffffff15;
+    letter-spacing: 2px;
+    z-index: 5;
+  }
+
+  .app-frame-bottom {
+    position: absolute;
+    bottom: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 40px;
+    height: 3px;
+    border-radius: 2px;
+    background: #ffffff15;
+    z-index: 5;
+    animation: bottomPulse 14s ease-in-out infinite;
+  }
+
+  .app-pages-wrap {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+  }
+
+  .app-page {
+    position: absolute;
+    inset: 0;
+    padding: 44px 24px 28px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+    pointer-events: none;
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .app-page::-webkit-scrollbar { display: none; }
+
+  .app-page.active {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+
+  .app-page.prev {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+
+  .app-page-inner {
+    /* For pages with lots of content that need to scroll */
+    padding-bottom: 20px;
+  }
+
+  /* Short-content pages get vertical centering via auto margin */
+  .app-page-centered {
+    justify-content: center;
+  }
+
+  /* Dense pages: tighter spacing */
+  .app-page .app-card,
+  .app-page .app-profile,
+  .app-page .app-comp-row,
+  .app-page .app-beat,
+  .app-page .app-rule,
+  .app-page .app-risk,
+  .app-page .app-step {
+    margin-bottom: 8px;
+  }
+  .app-page .app-card h4 { font-size: 12px; }
+  .app-page .app-card p { font-size: 11px; line-height: 1.5; }
+  .app-page .app-profile-desc { font-size: 10px; line-height: 1.4; }
+  .app-page .app-subtitle { font-size: 11px; margin-bottom: 12px; }
+  .app-page .app-section-title { margin-bottom: 10px; }
+
+  /* Mobile: phone becomes full screen */
+  @media (max-width: 600px) {
+    .app-device-frame {
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      max-height: none;
+      border-radius: 0;
+      border: none;
+      box-shadow: none;
+    }
+
+    .app-page {
+      padding: 44px 20px 32px;
+    }
+
+    .app-frame-status {
+      padding: 14px 20px 8px;
+    }
+  }
+
+  /* ===== APP SCREEN (Slide 2+) ===== */
+  .app-screen {
+    background: #0A0A0F;
+    border-radius: 36px;
+    border: 2px solid #1a1a25;
+    max-width: 400px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 40px 24px 28px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 0 60px rgba(74, 158, 255, 0.06);
+  }
+
+  .app-status {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: #ffffff40;
+    font-weight: 600;
+    margin-bottom: 20px;
+  }
+
+  .app-nav-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 8px;
+    letter-spacing: 3px;
+    color: rgba(74,158,255,0.7);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  .app-section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 14px;
+    letter-spacing: 4px;
+    color: var(--blue);
+    font-weight: 700;
+    margin-bottom: 24px;
+  }
+
+  .app-divider {
+    width: 50px;
+    height: 1px;
+    background: rgba(74,158,255,0.2);
+    margin: 20px 0;
+  }
+
+  .app-body {
+    font-size: 14px;
+    color: #ffffff60;
+    line-height: 1.7;
+  }
+
+  .app-question {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.5;
+    margin-bottom: 8px;
+  }
+
+  .app-bottom-line {
+    width: 40px;
+    height: 3px;
+    border-radius: 2px;
+    background: #ffffff15;
+    margin: 24px auto 0;
+  }
+
+  /* Mobile: app screen full-width */
+  @media (max-width: 600px) {
+    .app-screen {
+      max-width: 100%;
+      border-radius: 0;
+      border: none;
+      box-shadow: none;
+      min-height: 100vh;
+      min-height: 100dvh;
+      padding: 48px 24px 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .app-question { font-size: 26px; }
+    .app-body { font-size: 15px; }
+
+    #slide-2, #slide-3, #slide-4, #slide-5, #slide-6, #slide-7, #slide-8, #slide-9, #slide-10, #slide-11, #slide-12, #slide-13 {
+      padding: 0 !important;
+      min-height: 100vh;
+      min-height: 100dvh;
+    }
+    .slide .slide-number { display: none; }
+    .slide .top-line { display: none; }
+
+    .app-screen-scroll {
+      overflow-y: auto !important;
+      -webkit-overflow-scrolling: touch;
+      justify-content: flex-start !important;
+      padding-top: 44px !important;
+      padding-bottom: 32px !important;
+    }
+
+    .app-card h4 { font-size: 17px; }
+    .app-card p { font-size: 14px; }
+  }
+
+  /* ===== APP CARDS (inside app-screen) ===== */
+  .app-card {
+    background: #ffffff06;
+    border: 1px solid #ffffff0a;
+    border-radius: 12px;
+    padding: 18px;
+    margin-bottom: 12px;
+    position: relative;
+    overflow: hidden;
+  }
+  .app-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 3px;
+    height: 100%;
+  }
+  .app-card-blue::before { background: var(--blue); }
+  .app-card-purple::before { background: var(--purple); }
+  .app-card-red::before { background: var(--red); }
+  .app-card-green::before { background: var(--green); }
+  .app-card-yellow::before { background: var(--yellow); }
+  .app-card-gray::before { background: var(--grayMed); }
+
+  .app-card h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 8px;
+  }
+
+  .app-card p {
+    font-size: 13px;
+    color: #ffffff55;
+    line-height: 1.6;
+  }
+
+  .app-subtitle {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    color: #ffffff40;
+    font-style: italic;
+    margin-bottom: 20px;
+  }
+
+  /* ===== APP COMPARISON ROW (Slide 4) ===== */
+  .app-comp-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid #ffffff08;
+  }
+  .app-comp-row:last-child { border-bottom: none; }
+  .app-comp-from {
+    font-family: 'Playfair Display', serif;
+    font-size: 13px;
+    color: #ffffff40;
+    min-width: 90px;
+  }
+  .app-comp-arrow {
+    color: var(--blue);
+    font-size: 12px;
+    flex-shrink: 0;
+  }
+  .app-comp-to {
+    font-family: 'Playfair Display', serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--white);
+  }
+  .app-comp-desc {
+    font-size: 11px;
+    color: #ffffff30;
+    margin-top: 2px;
+  }
+
+  /* ===== APP PROFILE (Slide 5) ===== */
+  .app-profile {
+    background: #ffffff06;
+    border: 1px solid #ffffff0a;
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 10px;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+  .app-profile-dot {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    flex-shrink: 0;
+    font-weight: 700;
+    font-family: 'Playfair Display', serif;
+  }
+  .app-profile-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--white);
+  }
+  .app-profile-role {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    margin-top: 2px;
+  }
+  .app-profile-desc {
+    font-size: 12px;
+    color: #ffffff50;
+    line-height: 1.5;
+    margin-top: 6px;
+  }
+  .app-profile-parallel {
+    font-size: 10px;
+    color: #ffffff25;
+    font-style: italic;
+    margin-top: 6px;
+  }
+
+  /* ===== CHARACTER VIDEO ===== */
+  .char-video-wrap {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 12px;
+  }
+  .char-video-container {
+    position: relative;
+    width: 100px;
+    min-width: 100px;
+    height: 140px;
+    border-radius: 12px;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+  .char-video-container video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: saturate(0.6) contrast(1.1);
+  }
+  .char-video-container::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0,0,0,0.08) 2px,
+      rgba(0,0,0,0.08) 4px
+    );
+    pointer-events: none;
+  }
+  .char-video-container::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 12px;
+    pointer-events: none;
+    z-index: 2;
+  }
+  .char-video-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  /* ===== APP BEAT (Slide 7) ===== */
+  .app-beat {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid #ffffff08;
+  }
+  .app-beat:last-child { border-bottom: none; }
+  .app-beat-num {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--white);
+    min-width: 28px;
+  }
+  .app-beat-bar {
+    width: 3px;
+    height: 28px;
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+  .app-beat-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 14px;
+    color: var(--white);
+  }
+  .app-beat-time {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    color: #ffffff25;
+    margin-left: auto;
+    flex-shrink: 0;
+  }
+
+  /* ===== APP TIMELINE (Slide 10) ===== */
+  .app-tl {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 16px;
+  }
+  .app-tl-item {
+    flex: 1;
+    min-width: 60px;
+    text-align: center;
+    padding: 8px 4px;
+    border-radius: 8px;
+  }
+  .app-tl-day {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 8px;
+    color: #ffffff30;
+    letter-spacing: 1px;
+  }
+  .app-tl-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--white);
+    margin-top: 3px;
+  }
+
+  /* ===== APP RULE (Slide 9) ===== */
+  .app-rule {
+    background: #ffffff06;
+    border-left: 3px solid var(--yellow);
+    border-radius: 0 10px 10px 0;
+    padding: 14px 16px;
+    margin-bottom: 10px;
+  }
+  .app-rule h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 14px;
+    color: var(--white);
+    margin-bottom: 4px;
+  }
+  .app-rule p {
+    font-size: 12px;
+    color: #ffffff45;
+    line-height: 1.5;
+  }
+
+  /* ===== APP RISK (Slide 11) ===== */
+  .app-risk {
+    padding: 10px 0;
+    border-bottom: 1px solid #ffffff08;
+  }
+  .app-risk:last-child { border-bottom: none; }
+  .app-risk h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 13px;
+    color: var(--red);
+    margin-bottom: 3px;
+  }
+  .app-risk p {
+    font-size: 12px;
+    color: #ffffff45;
+    line-height: 1.5;
+  }
+
+  /* ===== APP STEP (Slide 12) ===== */
+  .app-step {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid #ffffff08;
+  }
+  .app-step:last-child { border-bottom: none; }
+  .app-step-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--blue);
+    flex-shrink: 0;
+  }
+  .app-step span {
+    font-size: 14px;
+    color: #ffffff60;
+  }
+
+  /* ===== APP GOLDEN RULE ===== */
+  .app-golden {
+    background: #ffffff06;
+    border-left: 3px solid var(--green);
+    border-radius: 0 10px 10px 0;
+    padding: 16px;
+    margin-top: 12px;
+  }
+  .app-golden p {
+    font-family: 'Playfair Display', serif;
+    font-size: 13px;
+    color: #ffffff60;
+    font-style: italic;
+    line-height: 1.6;
+  }
+
+  /* ===== DYSTOPIAN GLITCH ===== */
+
+  /* Scanlines overlay on device frame */
+  .app-device-frame::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0,0,0,0.03) 2px,
+      rgba(0,0,0,0.03) 4px
+    );
+    pointer-events: none;
+    z-index: 10;
+    border-radius: inherit;
+  }
+
+  /* Glitch on section titles — subtle chromatic aberration */
+  @keyframes glitch {
+    0%, 92%, 100% { text-shadow: none; transform: translate(0); }
+    93% { text-shadow: -2px 0 var(--red), 2px 0 var(--blue); transform: translate(1px, 0); }
+    94% { text-shadow: 2px 0 var(--red), -2px 0 var(--blue); transform: translate(-1px, 0); }
+    95% { text-shadow: none; transform: translate(0); }
+    96% { text-shadow: -1px 0 var(--red), 1px 0 var(--blue); transform: translate(0, 1px); }
+    97% { text-shadow: none; transform: translate(0); }
+  }
+
+  .app-section-title {
+    animation: glitch 8s ease-in-out infinite;
+  }
+
+  /* Flicker on app status bar */
+  @keyframes statusFlicker {
+    0%, 97%, 100% { opacity: 1; }
+    97.5% { opacity: 0.3; }
+    98% { opacity: 1; }
+    98.5% { opacity: 0.6; }
+    99% { opacity: 1; }
+  }
+
+  .app-status {
+    animation: statusFlicker 12s ease-in-out infinite;
+  }
+
+  /* Horizontal glitch line that travels down */
+  @keyframes glitchLine {
+    0% { top: -2px; opacity: 0; }
+    2% { opacity: 1; }
+    10% { top: 100%; opacity: 0; }
+    100% { top: 100%; opacity: 0; }
+  }
+
+  .app-device-frame::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(74,158,255,0.15), rgba(255,107,107,0.1), transparent);
+    z-index: 11;
+    pointer-events: none;
+    animation: glitchLine 15s linear infinite;
+  }
+
+  /* Data corruption flash on nav labels */
+  @keyframes dataCorrupt {
+    0%, 95%, 100% { letter-spacing: 3px; opacity: 1; }
+    96% { letter-spacing: 6px; opacity: 0.7; }
+    97% { letter-spacing: 2px; opacity: 0.5; }
+    98% { letter-spacing: 3px; opacity: 1; }
+  }
+
+  .app-nav-label {
+    animation: dataCorrupt 10s ease-in-out infinite;
+  }
+
+  /* Bottom line pulse — like a heartbeat monitor */
+  @keyframes bottomPulse {
+    0%, 90%, 100% { opacity: 0.15; width: 40px; }
+    92% { opacity: 0.6; width: 60px; background: var(--blue); }
+    94% { opacity: 0.15; width: 40px; }
+    96% { opacity: 0.4; width: 50px; background: var(--red); }
+    98% { opacity: 0.15; width: 40px; }
+  }
+
+  .app-bottom-line {
+    animation: bottomPulse 14s ease-in-out infinite;
+  }
+
+  /* Stagger glitch timing per page so they don't all glitch at once */
+    [data-page="3"] .app-section-title { animation-delay: 1s; }
+  [data-page="4"] .app-section-title { animation-delay: 1.8s; }
+  [data-page="5"] .app-section-title { animation-delay: 2.5s; }
+  [data-page="6"] .app-section-title { animation-delay: 0.5s; }
+  [data-page="7"] .app-section-title { animation-delay: 3s; }
+  [data-page="8"] .app-section-title { animation-delay: 1.5s; }
+  [data-page="9"] .app-section-title { animation-delay: 2s; }
+  [data-page="10"] .app-section-title { animation-delay: 0.8s; }
+  [data-page="11"] .app-section-title { animation-delay: 1.2s; }
+  [data-page="12"] .app-section-title { animation-delay: 2.8s; }
+  [data-page="13"] .app-section-title { animation-delay: 1s; }
+
+  [data-page="3"] .app-nav-label { animation-delay: 3s; }
+  [data-page="4"] .app-nav-label { animation-delay: 4s; }
+  [data-page="5"] .app-nav-label { animation-delay: 5s; }
+  [data-page="6"] .app-nav-label { animation-delay: 1s; }
+  [data-page="7"] .app-nav-label { animation-delay: 2s; }
+  [data-page="8"] .app-nav-label { animation-delay: 3s; }
+  [data-page="9"] .app-nav-label { animation-delay: 4s; }
+  [data-page="10"] .app-nav-label { animation-delay: 1.5s; }
+  [data-page="11"] .app-nav-label { animation-delay: 2.5s; }
+  [data-page="12"] .app-nav-label { animation-delay: 3.5s; }
+  [data-page="13"] .app-nav-label { animation-delay: 1s; }
+  /* ===== COMPARISON TABLE (Slide 4) ===== */
+  .comparison-table {
+    width: 100%;
+    margin-top: 20px;
+  }
+
+  .comp-header {
+    display: grid;
+    grid-template-columns: 2fr 2.5fr 3fr;
+    gap: 16px;
+    padding: 10px 16px;
+    background: var(--bgLight);
+    border-radius: 8px 8px 0 0;
+    margin-bottom: 2px;
+  }
+
+  .comp-header span {
+    font-size: 10px;
+    letter-spacing: 2px;
+    font-weight: 600;
+    text-transform: uppercase;
+  }
+
+  .comp-row {
+    display: grid;
+    grid-template-columns: 2fr 2.5fr 3fr;
+    gap: 16px;
+    padding: 14px 16px;
+    align-items: center;
+  }
+
+  .comp-row:nth-child(even) {
+    background: var(--bgCard);
+  }
+
+  .comp-row .orwell {
+    font-family: 'Playfair Display', serif;
+    font-size: 14px;
+    color: var(--grayLight);
+  }
+
+  .comp-row .guide-col {
+    font-family: 'Playfair Display', serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--white);
+  }
+
+  .comp-row .arrow-sep {
+    color: var(--blue);
+    margin-right: 8px;
+    font-size: 12px;
+  }
+
+  .comp-row .desc {
+    font-size: 12px;
+    color: var(--gray);
+    font-style: italic;
+  }
+
+  /* ===== BEATS GRID (Slide 7) ===== */
+  .beats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+
+  .beat-card {
+    background: var(--bgCard);
+    border-radius: 10px;
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+  }
+
+  .beat-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100%;
+  }
+
+  .beat-num {
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--white);
+    margin-bottom: 4px;
+  }
+
+  .beat-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    color: var(--white);
+    margin-bottom: 8px;
+  }
+
+  .beat-time {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--grayDark);
+  }
+
+  /* ===== RULES (Slide 9) ===== */
+  .rules-meta-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+
+  .rule-item {
+    background: var(--bgCard);
+    border-radius: 10px;
+    padding: 20px;
+    border-left: 3px solid var(--yellow);
+    margin-bottom: 12px;
+  }
+
+  .rule-item h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    margin-bottom: 6px;
+  }
+
+  .rule-item p {
+    font-size: 12px;
+    color: var(--grayLight);
+    line-height: 1.5;
+  }
+
+  /* ===== TIMELINE (Slide 10) ===== */
+  .timeline-bar {
+    display: flex;
+    gap: 8px;
+    margin-top: 20px;
+  }
+
+  .tl-item {
+    flex: 1;
+    padding: 12px;
+    border-radius: 8px;
+    text-align: center;
+  }
+
+  .tl-day {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    color: var(--grayDark);
+    letter-spacing: 1px;
+  }
+
+  .tl-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--white);
+    margin-top: 4px;
+  }
+
+  /* ===== RISKS (Slide 11) ===== */
+  .risk-item {
+    margin-bottom: 16px;
+  }
+
+  .risk-item h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 14px;
+    color: var(--red);
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+
+  .risk-item p {
+    font-size: 12px;
+    color: var(--grayLight);
+    line-height: 1.5;
+  }
+
+  /* ===== STEPS (Slide 12) ===== */
+  .step-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+
+  .step-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--blue);
+    flex-shrink: 0;
+  }
+
+  .step-item span {
+    font-size: 16px;
+    color: var(--grayLight);
+  }
+
+  /* ===== GOLDEN RULE ===== */
+  .golden-rule {
+    background: var(--bgCard);
+    border-radius: 12px;
+    padding: 32px;
+    border-left: 4px solid var(--green);
+    margin-top: 24px;
+  }
+
+  .golden-rule p {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    color: var(--grayLight);
+    font-style: italic;
+    line-height: 1.7;
+  }
+
+  /* ===== BOTTOM NOTE ===== */
+  .bottom-note {
+    margin-top: 32px;
+    padding-top: 16px;
+    border-top: 1px solid var(--bgLight);
+    font-size: 12px;
+    color: var(--grayDark);
+    font-style: italic;
+    line-height: 1.6;
+    max-width: 800px;
+  }
+
+  /* ===== EXAMPLE VOTE ===== */
+  .vote-example {
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid var(--bgLight);
+    font-size: 12px;
+    color: var(--gray);
+    font-style: italic;
+    line-height: 1.6;
+  }
+
+  /* ===== FOOTER ===== */
+  .footer {
+    text-align: center;
+    padding: 40px;
+    font-size: 12px;
+    color: var(--grayDark);
+    border-top: 1px solid #ffffff08;
+  }
+
+  /* Glitch on phone UI elements */
+  .ph-iris {
+    animation: irisBeat 2s ease-in-out infinite, glitch 12s ease-in-out infinite 6s;
+  }
+
+  .ph-metric-val {
+    animation: statusFlicker 18s ease-in-out infinite;
+  }
+
+  .ph-notif-2 .ph-notif-body {
+    animation: dataCorrupt 14s ease-in-out infinite 4s;
+  }
+
+  /* Scanlines on phone container too */
+  .phone-container::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0,0,0,0.02) 2px,
+      rgba(0,0,0,0.02) 4px
+    );
+    pointer-events: none;
+    z-index: 20;
+    border-radius: inherit;
+  }
+
+  /* ===== KEYFRAMES ===== */
+  @keyframes bootTitleIn { 0% { opacity: 0; letter-spacing: 18px; transform: scale(0.9); } 100% { opacity: 1; letter-spacing: 10px; transform: scale(1); } }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes bootIn { 0% { opacity: 0; letter-spacing: 18px; } 100% { opacity: 1; letter-spacing: 10px; } }
+  @keyframes bootOut { to { opacity: 0; pointer-events: none; } }
+  @keyframes scaleIn { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  @keyframes fillBar { 0% { width: 0; } 60% { width: 70%; } 100% { width: 100%; } }
+  @keyframes slideReveal { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes titleFadeUp { 0% { opacity: 0; transform: scale(0.92); letter-spacing: 20px; } 100% { opacity: 1; transform: scale(1); letter-spacing: 8px; } }
+  @keyframes pulse { 0%, 100% { transform: scale(1); opacity: 0.6; } 50% { transform: scale(1.05); opacity: 1; } }
+  @keyframes irisBeat { 0%, 100% { transform: scale(1); box-shadow: 0 0 25px rgba(74,158,255,0.3); } 50% { transform: scale(1.06); box-shadow: 0 0 40px rgba(74,158,255,0.5); } }
+  @keyframes spinSlow { to { transform: rotate(360deg); } }
+  @keyframes spinReverse { to { transform: rotate(-360deg); } }
+  @keyframes dataScroll { 0% { transform: translateX(100%); opacity: 0; } 10% { opacity: 1; } 90% { opacity: 1; } 100% { transform: translateX(-200%); opacity: 0; } }
+  @keyframes blink { 50% { opacity: 0; } }
+  @keyframes typeIn { from { width: 0; } to { width: 100%; } }
+  @keyframes cursorBlink { 0%, 100% { border-color: var(--blue); } 50% { border-color: transparent; } }
+
+  .typing-word {
+    display: inline-block;
+    position: relative;
+  }
+  .typing-word .typed {
+    display: inline-block;
+    overflow: hidden;
+    white-space: nowrap;
+    width: 0;
+    vertical-align: bottom;
+    color: var(--blue);
+    font-weight: 700;
+    border-right: 2px solid transparent;
+  }
+  .typing-word .typed.animate {
+    animation: typeIn 1.2s steps(15) forwards, cursorBlink 0.6s step-end infinite;
+  }
+  .typing-word .typed.done {
+    border-right: none;
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 900px) {
+    .grid-3, .beats-grid { grid-template-columns: 1fr; }
+    .grid-2, .grid-4-2, .rules-meta-grid { grid-template-columns: 1fr; }
+    .slide { padding: 60px 6%; }
+    h2 { font-size: 28px; }
+    .comp-header, .comp-row { grid-template-columns: 1fr; gap: 4px; }
+    .timeline-bar { flex-wrap: wrap; }
+    .nav { display: none; }
+  }
+
+  /* === MOBILE: Slide 1 diventa l'app stessa === */
+  @media (max-width: 600px) {
+    #slide-1 {
+      padding: 0 !important;
+      min-height: 100vh;
+      min-height: 100dvh;
+      overflow: hidden;
+    }
+    #slide-1 .genre-label { display: none; }
+    #slide-1 .top-line { display: none; }
+
+    .phone-wrapper {
+      width: 100% !important;
+      height: 100vh !important;
+      height: 100dvh !important;
+      margin: 0 !important;
+    }
+
+    .phone-container {
+      width: 100% !important;
+      height: 100vh !important;
+      height: 100dvh !important;
+      border-radius: 0 !important;
+      border: none !important;
+      box-shadow: none !important;
+      margin: 0 !important;
+    }
+
+    .phone-ui {
+      padding: 44px 20px 20px !important;
+      overflow-y: auto !important;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .boot-logo-big { font-size: 48px !important; letter-spacing: 8px !important; }
+    .boot-tagline { font-size: 10px !important; letter-spacing: 3px !important; }
+
+    .ph-status { font-size: 13px !important; margin-bottom: 12px !important; }
+    .ph-guide-title { font-size: 28px !important; letter-spacing: 5px !important; }
+    .ph-greeting { font-size: 19px !important; margin-top: 6px !important; }
+    .ph-sub { font-size: 12px !important; margin-top: 3px !important; }
+
+    .ph-eye-wrap { height: 28vh !important; min-height: 160px !important; }
+    .ph-eye-glow { width: 180px !important; height: 180px !important; }
+    .ph-eye-outer { width: 140px !important; height: 140px !important; }
+    .ph-eye-ring-1 { width: 120px !important; height: 120px !important; }
+    .ph-eye-ring-2 { width: 100px !important; height: 100px !important; }
+    .ph-iris { width: 58px !important; height: 58px !important; }
+    .ph-pupil { width: 18px !important; height: 18px !important; }
+    .ph-data-stream { font-size: 8px !important; }
+
+    .ph-metrics { gap: 8px !important; margin-top: 12px !important; }
+    .ph-metric { padding: 10px !important; border-radius: 10px !important; }
+    .ph-metric-label { font-size: 8px !important; }
+    .ph-metric-val { font-size: 20px !important; }
+    .ph-metric-change { font-size: 10px !important; }
+
+    .ph-notif, .ph-notif-2 { padding: 10px 12px !important; border-radius: 12px !important; margin-top: 8px !important; }
+    .ph-notif-icon { width: 32px !important; height: 32px !important; font-size: 14px !important; }
+    .ph-notif-title { font-size: 13px !important; }
+    .ph-notif-body { font-size: 11px !important; }
+
+    .ph-credits { margin-top: 14px !important; }
+    .ph-credits-orwell { font-size: 11px !important; }
+    .ph-credits-author { font-size: 10px !important; }
+
+    .boot-label { font-size: 9px !important; }
+    .boot-bar { width: 120px !important; }
+  }
+
+  @media (max-width: 480px) {
+    .slide { padding: 40px 5%; min-height: auto; padding-top: 60px; padding-bottom: 60px; }
+    h2 { font-size: 22px; }
+    .section-subtitle { font-size: 16px; }
+    .beats-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV DOTS -->
+<!-- TAP TO ENTER OVERLAY -->
+<div id="tap-overlay" style="
+  position: fixed; inset: 0; z-index: 9999;
+  background: #050508;
+  display: flex; flex-direction: column;
+  justify-content: center; align-items: center;
+  cursor: pointer; user-select: none;
+  transition: opacity 0.8s ease, visibility 0.8s ease;
+">
+  <div style="
+    font-family: 'Playfair Display', serif;
+    font-size: 48px; font-weight: 700;
+    letter-spacing: 12px; color: var(--blue);
+    opacity: 0; animation: fadeIn 1.5s ease forwards 0.3s;
+  ">GUIDE</div>
+  <div style="
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px; letter-spacing: 4px;
+    color: rgba(74,158,255,0.3);
+    margin-top: 12px; opacity: 0;
+    animation: fadeIn 1s ease forwards 1.2s;
+  ">PERSONAL OPTIMIZATION SYSTEM</div>
+  <div style="
+    margin-top: 40px; opacity: 0;
+    animation: fadeIn 1s ease forwards 2s;
+  ">
+    <div style="
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px; letter-spacing: 3px;
+      color: rgba(74,158,255,0.5);
+      animation: pulse 2s ease-in-out infinite;
+    ">TAP TO INITIALIZE</div>
+  </div>
+  <div style="
+    position: absolute; bottom: 40px;
+    font-size: 9px; color: #ffffff15;
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 2px; opacity: 0;
+    animation: fadeIn 1s ease forwards 2.5s;
+  ">AUDIO EXPERIENCE · USE HEADPHONES</div>
+</div>
+
+<nav class="nav" id="nav"></nav>
+
+<!-- ============================================================ -->
+<!-- SLIDE 1 — TITLE + BOOT ANIMATION -->
+<!-- ============================================================ -->
+<section class="slide" id="slide-1">
+  <div class="top-line" style="background: var(--blue);"></div>
+
+  <!-- Genre label above phone -->
+  <div style="opacity:0; animation: fadeUp 0.8s ease forwards; animation-delay: 5.0s; margin-bottom: 14px; text-align: center;">
+    <div style="font-size: 11px; color: #ffffff40; line-height: 1.6;">Progetto per l'esame di Sceneggiatura</div>
+    <div style="font-size: 11px; color: #ffffff40; line-height: 1.6;">Accademia di Belle Arti di Catania &middot; Prof.ssa Lo Porto</div>
+  </div>
+  <div class="genre-label" style="opacity:0; animation: fadeUp 0.8s ease forwards; animation-delay: 5.2s; margin-bottom: 20px;">SOCIAL FICTION &middot; SERIE INTERATTIVA</div>
+
+  <!-- Phone -->
+  <div class="phone-wrapper" style="position: relative; width: 360px; margin: 0 auto; z-index: 1;">
+    <div class="phone-container">
+      <!-- Boot — GUIDE is the app title during boot -->
+      <div class="boot-screen">
+        <div class="boot-logo-big">GUIDE</div>
+        <div class="boot-tagline">personal optimization system</div>
+        <div class="boot-line-anim"></div>
+        <div class="boot-label">initializing</div>
+        <div class="boot-bar"><div class="boot-bar-fill"></div></div>
+      </div>
+
+      <!-- UI -->
+      <div class="phone-ui">
+        <div class="ph-status"><span>9:41</span><span>97.4%</span></div>
+        <div class="ph-header">
+          <div class="ph-guide-title">GUIDE</div>
+          <div class="ph-greeting">Buongiorno, <span>Arturo</span>.</div>
+          <div class="ph-sub">Giornata ottimale per contenuti visivi.</div>
+        </div>
+
+        <div class="ph-eye-wrap">
+          <div class="ph-eye-glow"></div>
+          <div class="ph-data-stream">engagement: 4.2% ▲ reach: 12.4K ctr: 2.1% sentiment: 0.87</div>
+          <div class="ph-data-stream">optimal: 09:15 ◆ audience: 78% ◆ story: 91%</div>
+          <div class="ph-data-stream">competitor: -2.1% ◆ save_rate: 6.8% ◆ rank: A+</div>
+          <div class="ph-eye-outer">
+            <div class="ph-eye-ring ph-eye-ring-1"></div>
+            <div class="ph-eye-ring ph-eye-ring-2"></div>
+            <div class="ph-iris">
+              <div class="ph-pupil"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ph-metrics">
+          <div class="ph-metric">
+            <div class="ph-metric-label">Follower</div>
+            <div class="ph-metric-val" style="color: var(--blue);">24.1K</div>
+            <div class="ph-metric-change">+142</div>
+          </div>
+          <div class="ph-metric">
+            <div class="ph-metric-label">Engage</div>
+            <div class="ph-metric-val" style="color: var(--green);">4.2%</div>
+            <div class="ph-metric-change">+0.3%</div>
+          </div>
+          <div class="ph-metric">
+            <div class="ph-metric-label">Tracking</div>
+            <div class="ph-metric-val" style="color: var(--red);">97.4%</div>
+            <div class="ph-metric-change">stabile</div>
+          </div>
+        </div>
+
+        <div class="ph-notif">
+          <div class="ph-notif-icon">💡</div>
+          <div>
+            <div class="ph-notif-title">Consiglio: diretta di coppia stasera.</div>
+            <div class="ph-notif-body">Engagement previsto: <span class="hl">+340%</span></div>
+          </div>
+        </div>
+
+        <div class="ph-notif-2">
+          <div class="ph-notif-icon" style="background: rgba(255,107,107,0.12);">⚠️</div>
+          <div>
+            <div class="ph-notif-title">Anomalia rilevata.</div>
+            <div class="ph-notif-body">Tempo offline +23%. Pattern non ottimizzato.<span class="cursor-blink"></span></div>
+          </div>
+        </div>
+
+        <!-- Credits inside phone, bottom area -->
+        <div class="ph-credits">
+          <div class="ph-credits-line"></div>
+          <div style="font-family: 'JetBrains Mono', monospace; font-size: 7px; color: #ffffff50; letter-spacing: 1px; margin-bottom: 6px;">PROGETTO PER L'ESAME DI SCENEGGIATURA</div>
+          <div style="font-size: 8px; color: #ffffff40; margin-bottom: 8px;">Accademia di Belle Arti di Catania<br>Prof.ssa Lo Porto</div>
+          <div class="ph-credits-line"></div>
+          <div class="ph-credits-orwell">Liberamente ispirata a 1984 di George Orwell</div>
+          <div class="ph-credits-author">Luigi Patti &middot; 2026</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- APP SCROLL WRAPPER — Phone stays fixed, content transitions -->
+<!-- ============================================================ -->
+<div class="app-scroll-wrapper" id="app-scroll-wrapper">
+  <div class="app-device-sticky">
+    <div class="app-device-frame">
+      <!-- Persistent status bar -->
+      <div class="app-frame-status"><span>9:41</span><span>⚡ 97.4%</span></div>
+
+      <!-- Page counter -->
+      <div class="app-page-counter" id="page-counter">
+        <span id="page-num">02</span> / 13
+      </div>
+
+      <!-- Pages -->
+      <div class="app-pages-wrap">
+
+        <!-- PAGE 2 — LA DOMANDA -->
+        <div class="app-page active app-page-centered" data-page="2">
+          <div class="app-nav-label">guide · analisi</div>
+          <div class="app-section-title">LA DOMANDA</div>
+          <div class="app-question">Cosa succede quando il potere diventa un servizio?</div>
+          <div class="app-divider"></div>
+          <div class="app-body">Ti sveglia al momento giusto. Ti dice cosa pubblicare, quando, con chi. I numeri salgono. Tu stai meglio. Non ti ha mai obbligato a fare niente.<br><br>Nessuna telecamera. Nessuna polizia. Solo un'app che ha sempre ragione.<br><br>Orwell lo chiamava controllo. Noi lo chiamiamo</div>
+          <div style="text-align: center; margin-top: 16px;"><span class="typing-word"><span class="typed" style="font-size: 20px; letter-spacing: 3px;">ottimizzazione.</span></span></div>
+        </div>
+
+        <!-- PAGE 3 — IL MONDO -->
+        <div class="app-page app-page-centered" data-page="3">
+          <div class="app-page-inner">
+            <div class="app-nav-label">guide · sistema</div>
+            <div class="app-section-title">IL MONDO</div>
+            <div class="app-subtitle">"La scelta per l'umanità era tra la libertà e la felicità, e per la gran massa dell'umanità la felicità era meglio."<br><span style="font-size: 10px; color: #ffffff25; font-style: normal; letter-spacing: 1px;">— IL PARTITO, 1984</span></div>
+            <div class="app-body" style="margin-bottom: 16px;">2026. Un creator con due milioni di follower guadagna più di un chirurgo. Un ristorante senza recensioni chiude in sei mesi. Un curriculum senza LinkedIn non esiste. Pubblichi una foto e controlli quanti like ha preso. Scegli un ristorante dai punteggi. Assumi qualcuno dopo aver guardato il suo profilo. Voti col like, paghi con l'attenzione, esisti nella misura in cui sei visibile. Chi perde follower perde clienti. Chi sparisce dai social sparisce dal mercato.</div>
+            <div style="font-family: 'Playfair Display', serif; font-size: 14px; color: var(--white); font-style: italic; line-height: 1.6;">Il valore che hai dipende da quanta attenzione riesci ad attrarre.</div>
+          </div>
+        </div>
+
+        <!-- PAGE 4 — GUIDE -->
+        <div class="app-page app-page-centered" data-page="4">
+          <div class="app-page-inner" style="display: flex; flex-direction: column; align-items: center; justify-content: center;">
+            <div class="app-nav-label">guide · app</div>
+            <div style="text-align: center; margin-bottom: 6px;"><span style="font-family: 'Playfair Display', serif; font-size: 28px; font-weight: 700; letter-spacing: 8px; color: var(--blue);">GUIDE</span></div>
+            <div style="text-align: center; font-family: 'JetBrains Mono', monospace; font-size: 8px; letter-spacing: 3px; color: rgba(74,158,255,0.4); margin-bottom: 20px;">PERSONAL OPTIMIZATION SYSTEM</div>
+            <div class="app-card app-card-blue" style="padding: 24px; width: 100%;"><p style="font-size: 13px !important; line-height: 1.8 !important; color: #ffffffcc !important;">Il tuo assistente personale per la visibilità. Analisi del profilo in tempo reale. Pianificazione contenuti. Gestione dell'immagine pubblica. Suggerimenti alimentari, sociali, relazionali. Monitoraggio delle opportunità.<br><br>Con Guide la vita è più semplice.<br><br><span style="color: var(--blue); font-weight: 600;">4.9 ★ · 280M di utenti · Gratuita</span><br><span style="color: #ffffff40; font-size: 11px;">Disponibile su tutti i dispositivi. Sempre attiva. Sempre con te.</span></p></div>
+          </div>
+        </div>
+
+
+        <!-- PAGE 5 — LOGLINE -->
+        <div class="app-page app-page-centered" data-page="5">
+          <div class="app-page-inner" style="display: flex; flex-direction: column; align-items: center; justify-content: center;">
+            <div class="app-nav-label">guide · logline</div>
+            <div class="app-section-title">LOGLINE</div>
+            <div style="font-family: 'Playfair Display', serif; font-size: 16px; color: var(--grayLight); font-style: italic; line-height: 1.8; text-align: center; max-width: 90%; margin: 0 auto;">Un content strategist si innamora di una cliente, un'influencer famosa la cui vita privata non somiglia a niente di quello che pubblica.<br><br>E niente di quello che sa sul suo lavoro funziona più come prima.</div>
+          </div>
+        </div>
+
+
+        <!-- PAGE 6 — I PERSONAGGI -->
+        <div class="app-page" data-page="6" style="padding: 0; display: flex; flex-direction: column;">
+          <div class="app-nav-label" style="position: absolute; top: 44px; left: 24px; z-index: 5;">guide · personaggi</div>
+
+          <!-- ARTURO — top half -->
+          <div style="position: relative; flex: 1; overflow: hidden;">
+            <video autoplay muted loop playsinline style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: saturate(0.5) contrast(1.1) brightness(0.7);"><source src="https://videos.pexels.com/video-files/3205404/3205404-sd_960_540_25fps.mp4" type="video/mp4"></video>
+            <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,10,15,0.3) 0%, rgba(10,10,15,0.7) 100%);"></div>
+            <div style="position: absolute; inset: 0; background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.06) 2px, rgba(0,0,0,0.06) 4px); pointer-events: none;"></div>
+            <div style="position: relative; z-index: 2; padding: 40px 20px 12px; height: 100%; display: flex; flex-direction: column; justify-content: flex-end;">
+              <div class="app-profile-name" style="font-size: 14px; letter-spacing: 3px;">ARTURO ROSSI</div>
+              <div class="app-profile-role" style="color: var(--blue); margin-bottom: 6px;">CONTENT STRATEGIST, 33</div>
+              <div style="font-size: 11px; color: #ffffffaa; line-height: 1.5;">Il miglior content strategist della sua agenzia, la più grande nel personal branding. Costruisce identità pubbliche: decide cosa un cliente pubblica, quando, con che tono, per quale pubblico. Il suo profilo personale è il suo miglior portfolio, ed è bravo in quello che fa, gli piace davvero.</div>
+            </div>
+          </div>
+
+          <!-- Divider line -->
+          <div style="height: 1px; background: rgba(255,255,255,0.06); flex-shrink: 0;"></div>
+
+          <!-- GIULIA — bottom half -->
+          <div style="position: relative; flex: 1; overflow: hidden;">
+            <video autoplay muted loop playsinline style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: saturate(0.8) contrast(1.05) brightness(0.65);"><source src="https://videos.pexels.com/video-files/6452571/6452571-sd_360_640_30fps.mp4" type="video/mp4"></video>
+            <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,10,15,0.2) 0%, rgba(10,10,15,0.75) 100%);"></div>
+            <div style="position: absolute; inset: 0; background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.06) 2px, rgba(0,0,0,0.06) 4px); pointer-events: none;"></div>
+            <div style="position: relative; z-index: 2; padding: 12px 20px 20px; height: 100%; display: flex; flex-direction: column; justify-content: flex-end;">
+              <div class="app-profile-name" style="font-size: 14px; letter-spacing: 3px;">GIULIA</div>
+              <div class="app-profile-role" style="color: var(--green); margin-bottom: 6px;">LA CLIENTE</div>
+              <div style="font-size: 11px; color: #ffffffaa; line-height: 1.5;">Influencer famosa, icona del benessere. Meditazione, detox digitale, niente alcol, niente eccessi. I brand che la pagano sono allineati: healthy food, moda sostenibile, linee vegan, smartwatch per il monitoraggio del sonno. Guide la considera un profilo esemplare.</div>
+            </div>
+          </div>
+
+        </div>
+
+
+
+
+        <!-- PAGE 7 — SOGGETTO -->
+        <div class="app-page" data-page="7">
+          <div class="app-page-inner">
+            <div class="app-nav-label">guide · soggetto</div>
+            <div class="app-section-title">SOGGETTO</div>
+            <div class="app-body" style="font-size: 13px; line-height: 1.8; color: #ffffffcc;">Arturo Rossi ha trentatré anni ed è il miglior content strategist della sua agenzia, la più grande nel settore del personal branding. Il suo lavoro è costruire identità pubbliche: decidere cosa un cliente pubblica, quando, con che tono, per quale pubblico. Un architetto dell’immagine che guarda una persona e vede immediatamente quale versione di lei il pubblico è disposto a comprare.<br><br>Lo strumento che usa ogni giorno è Guide, un sistema di ottimizzazione personale che analizza profili in tempo reale, suggerisce contenuti, monitora il ranking e segnala ogni calo di performance. Guide è il sistema operativo della visibilità: tutti lo usano, tutti ne dipendono, tutti misurano il proprio valore attraverso i suoi numeri. Chi ha un buon punteggio ottiene clienti, collaborazioni, inviti. Chi lo perde sparisce dal mercato.<br><br>Il profilo personale di Arturo è il suo miglior portfolio: ogni post, ogni collaborazione, ogni apparizione pubblica è calibrata al millimetro. La sua vita è il suo lavoro e il suo lavoro è la sua vita, e la cosa gli sta benissimo. È bravo, è rispettato, guadagna bene.<br><br>Un giorno l’agenzia gli assegna una nuova cliente: Giulia. Influencer famosa, icona del benessere e della vita consapevole. Meditazione, astinenza, detox digitale, risveglio alle cinque, niente alcol, niente eccessi. Una vita perfetta. I brand che la pagano sono allineati al personaggio: aziende di healthy food, marchi di moda sostenibile, linee vegan, aziende tech che le fanno sponsorizzare smartwatch per il monitoraggio del sonno e della salute. Guide la considera un profilo esemplare. L’agenzia è contenta di metterla nelle mani del suo migliore.<br><br>Alla prima riunione Giulia è esattamente quello che il profilo promette: puntuale, presente, misurata. Arturo comincia a lavorare al suo piano editoriale con l’entusiasmo di chi ha trovato il cliente ideale. Poi inizia a notare delle cose.<br><br>A una riunione Giulia si alza e va in bagno. Torna cinque minuti dopo con gli occhi diversi, leggermente dilatati, l’energia cambiata. La settimana dopo, durante un briefing lungo, si addormenta. Proprio così, a metà frase, la testa che cade. Strano, per una che sui social dice di dormire almeno otto ore a notte e pubblica la sua sleep routine ogni domenica. E poi le occhiaie: le copre bene, ma da vicino si vedono, e raccontano una storia diversa da quella dello smartwatch che sponsorizza. A una cena di lavoro non mangia, come chi non ha fame perché ha altro in corpo. Un’altra volta Arturo la incrocia di sera ed è alterata in un modo che non c’entra con la stanchezza. Ride troppo, parla troppo veloce, ha un’energia che il profilo dell’icona del benessere non contempla.<br><br>Sono dettagli piccoli, quasi invisibili per chiunque altro. Ma Arturo legge le persone per lavoro, e quello che sta leggendo non corrisponde al profilo che gestisce.<br><br>Un pomeriggio, durante una riunione a casa di Giulia, Arturo va in bagno. Sulla mensola di marmo, vicino ai prodotti della skincare routine che lei sponsorizza ogni settimana, trova tracce di polvere bianca. Residui sottili, evidenti per chi sa cosa sta guardando. Arturo torna in riunione e non dice niente. Ma adesso sa che c’è qualcosa sotto, e comincia a cercare.<br><br>Qualche giorno dopo la segue. Giulia dice di essere a un ritiro di meditazione fuori città, uno di quelli che pubblica sui social con le candele e il silenzio. Arturo la trova in un locale di periferia, completamente fatta, in mezzo a gente che non ha idea di chi sia. La riporta a casa. E lì, finalmente, Giulia crolla e gli racconta tutto.<br><br>Gli spiega che nel tempo il pubblico e Guide soprattutto hanno deciso per lei: cosa doveva fare, cosa sponsorizzare, cosa monetizzare. All’inizio era una scelta, poi è diventato un binario. L’algoritmo ha premiato una versione di lei, il pubblico si è affezionato a quella versione, e lei ha continuato a dargli quello che voleva perché smettere significava perdere tutto.<br><br>In privato beve, si droga, scopa, esce la notte, mangia carne, mangia schifezze, dorme fino a tardi. Lo fa consapevolmente, da anni. E riesce a farla franca perché essere un’influencer famosa nella nicchia del wellness non significa che tutti per strada ti riconoscano. I ghost, quelli senza profilo, quelli che vivono fuori dal sistema, non sanno nemmeno chi sia Giulia. E Giulia frequenta i loro posti: locali di periferia, ristoranti senza recensioni, bar dove nessuno guarda il telefono. In incognito, tra gente che vive fuori dalla bolla, è invisibile. Nessuno la fotografa perché nessuno la conosce.<br><br>Per mandare avanti la finzione ha costruito un sistema di coperture perfetto. Dopo un weekend di eccessi smette di mangiare per due giorni e lo racconta come un ritiro spirituale di digiuno consapevole. Quando la pelle cede per le notti in bianco e le sostanze, fa qualche punturina dal dermatologo e la spaccia per i risultati della sua skincare routine naturale. Le borse sotto gli occhi diventano contenuti sulla melatonina e il sonno profondo. Le serate alcoliche vengono coperte da quarantotto ore di silenzio social presentate come digital detox. La carne che mangia in segreto diventa il digiuno intermittente che racconta in pubblico. Ogni sgarro ha la sua storia di copertura, ogni eccesso viene riciclato in contenuto edificante.<br><br>Giulia gli racconta anche un’altra cosa: è stata lei a scegliere lui. Ha chiesto all’agenzia il miglior content strategist in circolazione, ha visto il profilo di Arturo, e ha capito che era l’unico abbastanza bravo da gestire il suo doppio gioco senza farlo crollare.<br><br>Arturo se ne innamora. Di quella vera, di quella che alle due di notte ride con una bottiglia in mano e le scarpe tolte, che dice quello che pensa senza calcolarne l’impatto. Per la prima volta nella sua vita è con qualcuno che non sta performando, e la differenza è così grande che tutto il resto inizia a sembrargli falso.<br><br>E anche Giulia si innamora di lui. Perché Arturo è il primo che la vede davvero e non scappa. Anzi, gli piace di più. Dopo anni passati a recitare la donna perfetta per milioni di persone che amano un personaggio, trova qualcuno a cui piace la persona.<br><br>La collaborazione professionale decolla. Giulia porta anche lui a creare contenuti insieme, i numeri di entrambi salgono, l’agenzia è contenta, Guide li premia. Sono una coppia professionale perfetta: lui strategista, lei volto.<br><br>Ma la vita che stanno vivendo davvero è un’altra. Serate che finiscono all’alba, notti nei posti dei ghost dove nessuno li conosce, mattine passate a letto invece che davanti alla telecamera. Alcol, cocaina, sesso. Se uscisse fuori, il pubblico li lincerebbe. E nel loro mondo essere linciati dal pubblico significa perdere tutto.<br><br>Ed è in questo momento che entra in scena Rocco Farina.<br><br>Farina è un dirigente di Guide, uno con accesso ai dati di tutti che sa esattamente cosa significano. Conosce l’algoritmo dall’interno, ci lavora dentro da sempre. Sa leggere un calo di performance come un cardiologo legge un elettrocardiogramma: prima ancora che il paziente avverta i sintomi, lui ha già visto il problema.<br><br>Arturo lo incontra per la prima volta al Guide Summit, l’evento dell’anno, il più esclusivo del settore. Per entrarci serve un punteggio Guide sopra una certa soglia: dentro quella sala ci sono solo i creator più seguiti, gli strategist più richiesti, i brand più potenti. È il posto dove si decidono le regole del gioco, dove si fanno le alleanze che contano. Farina si avvicina ad Arturo con naturalezza. Un complimento sul suo lavoro con Giulia, una conversazione che sembra casuale ma è chirurgica. Lo cerca, lo fa sentire importante, lo tratta come un pari. Per Arturo l’attenzione di Farina è lusinghiera. Come se il sistema stesso lo avesse notato e lo volesse dentro.<br><br>Nelle settimane successive Farina coltiva il rapporto. Condivide informazioni, offre accesso a dati riservati, parla del futuro di Guide come se Arturo potesse farne parte. Lo invita a cena, si interessa alla sua vita. Crea un rapporto che somiglia a un’amicizia ma funziona come un’estrazione. Per Farina le persone sono contenuto, le confidenze sono opportunità, la fiducia è accesso.<br><br>Poi fa la sua mossa. Propone ad Arturo e Giulia qualcosa di enorme: un programma ufficiale di Guide, una sorta di case study vivente. Giulia diventa il volto della piattaforma, l’esempio pubblico di come Guide può costruire una vita perfetta. Arturo diventa lo strategist di riferimento. In cambio ricevono accesso illimitato ai dati, visibilità garantita, contratti con i brand più importanti del mercato. È l’offerta che ogni creator e ogni strategist sogna per tutta la carriera. Arturo e Giulia accettano.<br><br>I mesi che seguono sono i migliori della loro carriera. I numeri esplodono. Giulia diventa l’influencer più seguita nel segmento wellness, Arturo viene riconosciuto come lo strategist di riferimento del settore. Guide usa la loro storia in ogni campagna, in ogni pitch agli investitori. Sono la prova vivente che il sistema funziona. E intanto, di notte, continuano a vivere la loro vera vita.<br><br>Ma Farina vede i dati da dentro. Vede che Giulia visita ossessivamente un profilo maschile senza mai interagire: niente like, niente commenti, solo visualizzazioni ripetute, a volte minuti interi su una singola foto. GUIDE registra questo come un pattern di attenzione nascosta, lo stesso schema che l'algoritmo associa a un interesse romantico non dichiarato. Vede che un giorno il GPS li mette nello stesso posto, e che i dati biometrici di Giulia in quel momento vanno fuori scala: battito accelerato, sessione lunghissima subito dopo, ricerca compulsiva dello stesso profilo nelle ore successive. Si avvicina ancora di più ad Arturo, si finge preoccupato, e Arturo, innamorato e confuso, gli racconta troppo. Farina non ha bisogno di altro. Gli mette davanti i dati uno alla volta, con calma, lasciando che il dubbio faccia il suo lavoro.<br><br>Poi gli spiega la situazione: Guide sa tutto, da sempre. Sa della doppia vita di Giulia, sa che il profilo esemplare è una farsa. Finché lui poteva gestirla non era un problema, ma se lei mente anche al suo strategist… Vuol dire che è fuori controllo, e non se lo possono permettere, perché Giulia è il volto pubblico della piattaforma. Se la cosa esce nel modo sbagliato, il danno è enorme. Ma se esce nel modo giusto, controllato, guidato, diventa un’opportunità.<br><br>Farina gli offre una scelta. Arturo può essere quello che smaschera Giulia. Racconta la verità in prima persona, da strategist che ha scoperto la frode, e Guide trasforma lo scandalo in una campagna sulla trasparenza e l’autenticità. Arturo ne esce come un eroe. Ogni creator al mondo lo vorrà. La sua carriera salirà a un livello che non ha mai immaginato. L’alternativa: se Arturo non collabora, Guide farà uscire la storia comunque, e lui verrà travolto insieme a Giulia. Complice, bugiardo, finito.<br><br>Arturo chiede tempo. Dice che deve pensarci, che è una decisione troppo grande per dargli una risposta adesso. Farina accetta, ma gli chiede di fare in fretta, perché non hanno molto tempo.<br><br>Passano i giorni. Arturo prende ancora tempo, rimanda, non risponde ai messaggi. Cerca di capire se esiste un'uscita, se quei dati possono avere una spiegazione diversa. Prova a indagare da solo: controlla il profilo che Giulia visita di nascosto, ricostruisce gli spostamenti, cerca un dettaglio che smonti tutto. Ma più cerca, più trova conferme. Il profilo è di un uomo sulla trentina, bello, poche foto ma curate, nessun legame visibile con il mondo di Giulia. Non è un creator, non è nel settore, non è nessuno che Arturo possa collocare. Il profilo è sotto un nome che non dice niente, e questo lo rende peggio, perché sembra uno che non vuole farsi trovare.<br><br>Farina comincia a pressarlo. Prima con gentilezza, poi con insistenza. Messaggi che sembrano premurosi ma hanno il tono di un conto alla rovescia. Poi arriva l'ultimatum. Farina lo chiama e gli dice che il giorno dopo farà uscire la notizia. C'è una conferenza stampa già organizzata. Se Arturo si presenta, racconta la sua versione, fa la parte dello strategist che ha scoperto la frode, la storia esce a suo favore. Se non si presenta, la notizia esce comunque, ma senza di lui, contro di lui. Quella sera Arturo segue Giulia e la vede entrare in un locale e sedersi davanti a quell'uomo. È finita. Il giorno dopo Arturo si presenta alla conferenza stampa e rivela la doppia vita di Giulia.<br><br>Quello che succede dopo è una catastrofe. La coppia esplode in pubblico. Arturo pubblica una serie di contenuti in cui racconta la verità su Giulia: le sostanze, la carne, le notti, le bugie. Svela il sistema di coperture, i ritiri spirituali finti, la skincare che sono punturine, il detox che è hangover. È brutale, dettagliato, credibile.<br><br>Giulia risponde. Pubblica la sua versione: Arturo l’ha sfruttata, l’ha manipolata, ha usato la loro relazione per farsi un nome. Dice che lui sapeva tutto dall’inizio e ne ha approfittato, che si è costruito la carriera sulla schiena dei suoi clienti. I dettagli sono personali, intimi, il tipo di cose che solo qualcuno che ti ha amato davvero può sapere.<br><br>Il pubblico impazzisce. I commenti si moltiplicano, gli articoli si scrivono da soli, i brand si dissociano, i follower prendono posizione. Giulia è ovunque, il suo nome è in ogni trend, ogni titolo, ogni thumbnail. Farina osserva soddisfatto: lo scandalo genera più engagement di qualsiasi campagna. Arturo ha fatto esattamente quello che doveva.<br><br>La storia finisce come tutte le storie finiscono quando il sistema è più forte di te. Giulia scompare dai social, il silenzio viene letto come vergogna. Arturo resta al suo posto, il suo valore per Farina è più alto che mai: l'uomo che ha sacrificato la donna che amava per la verità. Il pubblico lo ama per questo.<br><br>Farina decide di capitalizzare. Annuncia una nuova campagna enorme: la ricerca del nuovo volto di GUIDE, un casting pubblico aperto a tutti, gestito da Arturo. I follower sono in visibilio, partecipano in massa alla call. È il momento più alto della piattaforma, il picco perfetto dopo lo scandalo.<br><br>Ma dopo l'annuncio Arturo è irreperibile. Non risponde ai messaggi, non si presenta alle riunioni, il telefono è spento. Farina aspetta un giorno, poi due. Comincia a cercarlo. Scopre che la casa di Arturo è stata venduta. Fa altre ricerche e scopre che anche le società che Giulia gestiva, quelle di cui era proprietaria, sono state cedute. Tutte allo stesso fondo degli Emirati che ha comprato la casa di Arturo. E tutte prima dell'annuncio. Farina ricontrolla le date, e i numeri non tornano. Le vendite, i trasferimenti, le cessioni: tutto è stato chiuso prima della conferenza stampa. Prima dello scandalo. Prima di tutto.<br><br>Poi li vediamo. Un'isola, il sole, il silenzio. Arturo e Giulia sono insieme. I cellulari sono spenti. E da qui tutto diventa flashback.<br><br>Vediamo Arturo che torna da Giulia dopo aver visto i dati di Farina e le racconta tutto. Vediamo Giulia che gli spiega chi è quell'uomo nel profilo, suo fratello, con cui non parla da anni, che cercava di riavvicinare in silenzio. Vediamo il momento in cui decidono di usare lo scandalo invece di subirlo. Vediamo il piano prendere forma: ogni rivelazione di Arturo alla conferenza stampa era concordata, ogni risposta di Giulia era calcolata, ogni dettaglio intimo riversato in pubblico faceva parte di una strategia pensata per generare la quantità massima di odio, indignazione e commenti. Perché l'odio, nel loro mondo, è denaro.<br><br>Vediamo gli avvocati già attivati prima della conferenza. Ogni insulto, ogni commento diffamatorio, ogni articolo con informazioni false diventa una querela. Più il pubblico li attacca, più le cause si moltiplicano. Lo scandalo è una macchina legale che monetizza la rabbia di chi li vuole distrutti.<br><br>Vediamo le vendite: i profili, i brand, le collaborazioni, i dati stessi che il sistema ha costruito su di loro. Anni di visibilità trasformati in denaro reale, liquido, scollegato da qualsiasi piattaforma. Tutto chiuso prima che il primo titolo uscisse.<br><br>Torniamo sull'isola. GUIDE segnala ancora le loro metriche come anomale, Farina cerca ancora di capire cosa è successo. Ma loro sono diventati ghost. Quelli che il sistema non vede, che l'algoritmo non traccia, che per GUIDE non esistono. Hanno usato il sistema fino in fondo, ne hanno estratto tutto il valore possibile, e poi sono usciti dalla porta che si sono costruiti da soli.<br><br>Vivono finalmente davvero.</div>
+          </div>
+        </div>
+
+        <!-- PAGE 8 — DISTRIBUZIONE -->
+        <div class="app-page" data-page="8">
+          <div class="app-page-inner">
+            <div class="app-nav-label">guide · distribuzione</div>
+            <div class="app-section-title">DISTRIBUZIONE</div>
+            <div class="app-subtitle">Totalmente girata e distribuita in verticale.</div>
+            <div class="app-card" style="border-left: 3px solid var(--ig);"><h4 style="color: var(--ig);">Instagram</h4><p style="font-size: 10px; color: var(--ig); margin-bottom: 6px; font-weight: 600; letter-spacing: 1px;">HUB PRIMARIO</p><p>Reel (hook narrativo) · Story con votazione · Carousel (Report di Guide) · Commenti come campo aperto. I profili di Arturo e Giulia esistono come account reali: il pubblico li segue senza sapere che sono personaggi.</p></div>
+            <div class="app-card" style="border-left: 3px solid var(--yt);"><h4 style="color: var(--yt);">YouTube</h4><p style="font-size: 10px; color: var(--yt); margin-bottom: 6px; font-weight: 600; letter-spacing: 1px;">CODA LUNGA</p><p>Episodio completo 12–15 min in verticale · Description come nota di Guide · Contenuto attivo per settimane · Scopribilità retroattiva</p></div>
+            <div class="app-card" style="border-left: 3px solid var(--tk);"><h4 style="color: var(--tk);">TikTok</h4><p style="font-size: 10px; color: var(--tk); margin-bottom: 6px; font-weight: 600; letter-spacing: 1px;">AMPLIFICAZIONE</p><p>Guide Tips (tutorial ambigui) · POV satellite · Behind the scenes ambigui · Mai l'episodio diretto</p></div>
+            <div class="app-divider"></div>
+            <div class="app-card app-card-purple"><h4>Il voto del pubblico</h4><p>Il pubblico vota nelle Story e nei commenti su dettagli della puntata successiva: l'outfit di una scena, il locale di un appuntamento, il tono di un messaggio. Il voto cambia i dettagli, mai la struttura. La trama resta intatta, la produzione resta gestibile, il pubblico si sente parte della storia.</p></div>
+            <div class="app-divider"></div>
+            <div style="font-family: 'JetBrains Mono', monospace; font-size: 9px; color: #ffffff50; letter-spacing: 2px; margin-bottom: 12px;">CADENZA: UN EPISODIO A SETTIMANA</div>
+            <div class="app-tl">
+              <div class="app-tl-item" style="background: rgba(225,48,108,0.15);"><div class="app-tl-day">LUN</div><div class="app-tl-label">Reel</div></div>
+              <div class="app-tl-item" style="background: rgba(255,212,59,0.1);"><div class="app-tl-day">+2H</div><div class="app-tl-label">Voto</div></div>
+              <div class="app-tl-item" style="background: rgba(225,48,108,0.1);"><div class="app-tl-day">MAR</div><div class="app-tl-label">Carousel</div></div>
+              <div class="app-tl-item" style="background: rgba(105,201,208,0.1);"><div class="app-tl-day">MAR</div><div class="app-tl-label">TikTok</div></div>
+              <div class="app-tl-item" style="background: rgba(255,0,0,0.1);"><div class="app-tl-day">MER</div><div class="app-tl-label">Episodio</div></div>
+              <div class="app-tl-item" style="background: rgba(105,201,208,0.08);"><div class="app-tl-day">GIO</div><div class="app-tl-label">Satellite</div></div>
+              <div class="app-tl-item" style="background: rgba(255,212,59,0.08);"><div class="app-tl-day">VEN</div><div class="app-tl-label">Risultati</div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PAGE 9 — IL POTERE -->
+        <div class="app-page" data-page="9">
+          <div class="app-page-inner">
+            <div class="app-nav-label">guide · traduzione</div>
+            <div class="app-section-title">IL POTERE</div>
+            <div class="app-subtitle">Da Orwell al 2026. Una traduzione.</div>
+            <div style="font-family: 'JetBrains Mono', monospace; font-size: 8px; color: #ffffff20; letter-spacing: 2px; margin-bottom: 10px;">SISTEMA</div>
+            <div class="app-comp-row"><div><span class="app-comp-from">Il Partito</span></div><span class="app-comp-arrow">→</span><div><span class="app-comp-to">Guide / l'algoritmo</span><div class="app-comp-desc">Da istituzione a infrastruttura</div></div></div>
+            <div class="app-comp-row"><div><span class="app-comp-from">Teleschermo</span></div><span class="app-comp-arrow">→</span><div><span class="app-comp-to">Smartphone</span><div class="app-comp-desc">Da dispositivo imposto a device scelto</div></div></div>
+            <div class="app-comp-row"><div><span class="app-comp-from">Neolingua</span></div><span class="app-comp-arrow">→</span><div><span class="app-comp-to">Ranking / punteggio</span><div class="app-comp-desc">Da riduzione del linguaggio a riduzione della visibilità</div></div></div>
+            <div class="app-comp-row"><div><span class="app-comp-from">I prolet</span></div><span class="app-comp-arrow">→</span><div><span class="app-comp-to">I ghost</span><div class="app-comp-desc">Invisibili al sistema. Vivono fuori dalla bolla.</div></div></div>
+            <div class="app-divider" style="margin-top: 12px;"></div>
+            <div style="font-family: 'JetBrains Mono', monospace; font-size: 8px; color: #ffffff20; letter-spacing: 2px; margin-bottom: 10px; margin-top: 12px;">PERSONAGGI</div>
+            <div class="app-comp-row"><div><span class="app-comp-from">Winston</span></div><span class="app-comp-arrow">→</span><div><span class="app-comp-to">Arturo</span><div class="app-comp-desc">Lavora per il sistema, lo capisce, prova a uscirne</div></div></div>
+            <div class="app-comp-row"><div><span class="app-comp-from">Julia</span></div><span class="app-comp-arrow">→</span><div><span class="app-comp-to">Giulia</span><div class="app-comp-desc">Vive una doppia vita. Ribelle per istinto, non per ideologia.</div></div></div>
+            <div class="app-comp-row"><div><span class="app-comp-from">O'Brien</span></div><span class="app-comp-arrow">→</span><div><span class="app-comp-to">Rocco Farina</span><div class="app-comp-desc">Dirigente di Guide. Si finge alleato, poi rivela la trappola.</div></div></div>
+            <div class="app-comp-row"><div><span class="app-comp-from">Grande Fratello</span></div><span class="app-comp-arrow">→</span><div><span class="app-comp-to">Il CEO di Guide</span><div class="app-comp-desc">Mai visibile. Governa con ottimizzazione.</div></div></div>
+            <div class="app-divider" style="margin-top: 12px;"></div>
+            <div class="app-body" style="font-size: 12px; font-style: italic;">La differenza fondamentale: Winston perde. Arturo vince. In 1984 il sistema spezza l'individuo. In GUIDE l'individuo usa il sistema per distruggerlo e uscirne libero.</div>
+          </div>
+        </div>
+
+        <!-- PAGE 10 — PROSSIMI PASSI -->
+        <div class="app-page app-page-centered" data-page="10">
+          <div class="app-nav-label">guide · next</div>
+          <div class="app-section-title">PROSSIMI PASSI</div>
+          <div class="app-subtitle">Dal soggetto alla produzione</div>
+          <div class="app-step"><div class="app-step-dot"></div><span>Sceneggiatura del pilota (episodio 1)</span></div>
+          <div class="app-step"><div class="app-step-dot"></div><span>Design dell'interfaccia di Guide (UI/UX)</span></div>
+          <div class="app-step"><div class="app-step-dot"></div><span>Casting di Arturo, Giulia e Rocco Farina</span></div>
+          <div class="app-step"><div class="app-step-dot"></div><span>Struttura episodi 2–6, arco completo della stagione</span></div>
+          <div class="app-step"><div class="app-step-dot"></div><span>Creazione dei profili social dei personaggi</span></div>
+          <div class="app-step"><div class="app-step-dot"></div><span>Produzione del teaser e test sul campo</span></div>
+          <div class="app-divider" style="margin-top: 24px;"></div>
+          <div style="text-align: center; margin-top: 12px;"><div style="font-size: 11px; color: #ffffff30;">Luigi Patti · 2026</div></div>
+        </div>
+
+
+        <!-- PAGE 11 — REFERENCE -->
+        <div class="app-page" data-page="11">
+          <div class="app-page-inner">
+            <div class="app-nav-label">guide · reference</div>
+            <div class="app-section-title">REFERENCE</div>
+            <div class="app-subtitle">Tono, atmosfera, linguaggio visivo</div>
+
+            <div class="app-card" style="border-left: 3px solid var(--blue); margin-bottom: 10px;">
+              <div style="display: flex; gap: 12px; align-items: flex-start;">
+                <div style="min-width: 60px; height: 80px; background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460); border-radius: 6px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;"><span style="font-size: 24px;">📖</span></div>
+                <div>
+                  <h4 style="color: var(--blue);">1984</h4>
+                  <p style="font-size: 9px; color: #ffffff30; margin-bottom: 4px;">George Orwell, 1949</p>
+                  <p>La struttura narrativa. Il rapporto tra individuo e sistema. O'Brien come modello per Farina. Julia come modello per Giulia. Il finale invertito: Winston perde, Arturo vince.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="app-card" style="border-left: 3px solid var(--yellow); margin-bottom: 10px;">
+              <div style="display: flex; gap: 12px; align-items: flex-start;">
+                <div style="min-width: 60px; height: 80px; background: linear-gradient(135deg, #2a2a1b, #4a3d1b, #3a2a0a); border-radius: 6px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;"><span style="font-size: 24px;">🎬</span></div>
+                <div>
+                  <h4 style="color: var(--yellow);">The Lobster</h4>
+                  <p style="font-size: 9px; color: #ffffff30; margin-bottom: 4px;">Yorgos Lanthimos, 2015</p>
+                  <p>Un sistema assurdo che tutti accettano come normale. Nessuno lo denuncia, nessuno lo commenta. Lo spettatore capisce da solo che qualcosa è sbagliato. Il disagio arriva senza che nessun personaggio lo nomini.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="app-card" style="border-left: 3px solid var(--red); margin-bottom: 10px;">
+              <div style="display: flex; gap: 12px; align-items: flex-start;">
+                <div style="min-width: 60px; height: 80px; background: linear-gradient(135deg, #2a1b1b, #4a1b1b, #3a0a0a); border-radius: 6px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;"><span style="font-size: 24px;">🎬</span></div>
+                <div>
+                  <h4 style="color: var(--red);">Saltburn</h4>
+                  <p style="font-size: 9px; color: #ffffff30; margin-bottom: 4px;">Emerald Fennell, 2023</p>
+                  <p>Il piano nascosto. Un protagonista che sembra subire gli eventi e alla fine rivela di averli orchestrati dall'inizio. La manipolazione come forma d'arte. Il pubblico scopre di aver guardato una storia diversa da quella che pensava.</p>
+                </div>
+              </div>
+            </div>
+
+
+          </div>
+        </div>
+
+        <!-- PAGE 12 — REFERENCE -->
+        <div class="app-page" data-page="12">
+          <div class="app-page-inner">
+            <div class="app-nav-label">guide · reference</div>
+            <div class="app-section-title">REFERENCE</div>
+            <div class="app-subtitle">Temi, meccanismi narrativi, mondo</div>
+
+            <div class="app-card" style="border-left: 3px solid var(--tk); margin-bottom: 10px;">
+              <div style="display: flex; gap: 12px; align-items: flex-start;">
+                <div style="min-width: 60px; height: 80px; background: linear-gradient(135deg, #1b2a2a, #1b3a4a, #0a2a3a); border-radius: 6px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;"><span style="font-size: 24px;">📺</span></div>
+                <div>
+                  <h4 style="color: var(--tk);">Black Mirror</h4>
+                  <p style="font-size: 9px; color: #ffffff30; margin-bottom: 4px;">Charlie Brooker, 2011–</p>
+                  <p>Il rapporto tra tecnologia e comportamento umano. In particolare: Nosedive (il punteggio sociale), Be Right Back (l'identità digitale come surrogato), e Smithereens (la dipendenza come architettura). GUIDE si distingue perché racconta il presente, senza fantascienza.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="app-card" style="border-left: 3px solid var(--ig); margin-bottom: 10px;">
+              <div style="display: flex; gap: 12px; align-items: flex-start;">
+                <div style="min-width: 60px; height: 80px; background: linear-gradient(135deg, #2a1b2a, #4a1b3d, #3a0a2a); border-radius: 6px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;"><span style="font-size: 24px;">🎬</span></div>
+                <div>
+                  <h4 style="color: var(--ig);">Ingrid Goes West</h4>
+                  <p style="font-size: 9px; color: #ffffff30; margin-bottom: 4px;">Matt Spicer, 2017</p>
+                  <p>L'ossessione per l'immagine social. La distanza tra la vita pubblicata e la vita vissuta. Il tono tragicomico, la solitudine dietro i filtri. GUIDE prende questa premessa e la porta dentro un thriller.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="app-card" style="border-left: 3px solid var(--grayMed); margin-bottom: 10px;">
+              <div style="display: flex; gap: 12px; align-items: flex-start;">
+                <div style="min-width: 60px; height: 80px; background: linear-gradient(135deg, #1a1a1a, #2a2a2a, #1a1a1a); border-radius: 6px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;"><span style="font-size: 24px;">📺</span></div>
+                <div>
+                  <h4 style="color: var(--grayLight);">Succession</h4>
+                  <p style="font-size: 9px; color: #ffffff30; margin-bottom: 4px;">Jesse Armstrong, 2018–2023</p>
+                  <p>Il potere come linguaggio. Personaggi che si manipolano a vicenda con conversazioni che sembrano casuali. L'arte del sottotesto. Farina parla come un Roy: ogni frase ha un secondo significato.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="app-card" style="border-left: 3px solid var(--blue); margin-bottom: 10px;">
+              <div style="display: flex; gap: 12px; align-items: flex-start;">
+                <div style="min-width: 60px; height: 80px; background: linear-gradient(135deg, #0a1a2a, #1a2a3a, #0a1020); border-radius: 6px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;"><span style="font-size: 24px;">📺</span></div>
+                <div>
+                  <h4 style="color: var(--blue);">Mr. Robot</h4>
+                  <p style="font-size: 9px; color: #ffffff30; margin-bottom: 4px;">Sam Esmail, 2015–2019</p>
+                  <p>L'estetica digitale come linguaggio narrativo. Le interfacce, i dati, le notifiche diventano parte della regia. Il protagonista che usa le competenze tecniche del sistema per smontarlo dall'interno.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="app-card" style="border-left: 3px solid var(--red); margin-bottom: 10px;">
+              <div style="display: flex; gap: 12px; align-items: flex-start;">
+                <div style="min-width: 60px; height: 80px; background: linear-gradient(135deg, #2a1a1a, #3a1a1a, #2a0a0a); border-radius: 6px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;"><span style="font-size: 24px;">🎥</span></div>
+                <div>
+                  <h4 style="color: var(--red);">The Social Dilemma</h4>
+                  <p style="font-size: 9px; color: #ffffff30; margin-bottom: 4px;">Jeff Orlowski, 2020</p>
+                  <p>Il documentario che ha reso mainstream la critica ai social. GUIDE parte da lì ma fa il passo successivo: racconta cosa succede quando le persone che costruiscono il sistema decidono di usarlo contro se stesso.</p>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+
+        <!-- PAGE 13 — GRAZIE -->
+        <div class="app-page app-page-centered" data-page="13">
+          <div class="app-page-inner" style="display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;">
+            <div class="app-nav-label">guide</div>
+            <div style="font-family: 'Playfair Display', serif; font-size: 28px; font-weight: 700; color: var(--blue); letter-spacing: 6px; margin-bottom: 16px;">GRAZIE</div>
+            <div style="font-family: 'Playfair Display', serif; font-size: 14px; color: #ffffffaa; font-style: italic; line-height: 1.7; max-width: 85%;">per aver letto fin qui.</div>
+            <div class="app-divider" style="margin: 24px auto;"></div>
+            <div style="font-size: 12px; color: #ffffff60; line-height: 1.8;">GUIDE<br>Serie originale per i social</div>
+            <div style="margin-top: 16px; font-size: 11px; color: #ffffff40;">Progetto per l'esame di Sceneggiatura<br>Accademia di Belle Arti di Catania<br>Prof.ssa Lo Porto</div>
+            <div style="margin-top: 20px; font-size: 11px; color: #ffffff60;">Luigi Patti &middot; 2026</div>
+          </div>
+        </div>
+
+      </div><!-- /app-pages-wrap -->
+
+      <!-- Persistent bottom line -->
+      <div class="app-frame-bottom"></div>
+    </div><!-- /app-device-frame -->
+  </div><!-- /app-device-sticky -->
+</div><!-- /app-scroll-wrapper -->
+
+<!-- ===== SCRIPTS ===== -->
+<script>
+  // ===== NAV DOTS =====
+  const nav = document.getElementById('nav');
+  // Dot 1 for slide-1 (hero)
+  const a1 = document.createElement('a');
+  a1.href = '#slide-1';
+  a1.dataset.slide = '1';
+  nav.appendChild(a1);
+  // Dots 2-13 for app pages
+  for (let i = 2; i <= 13; i++) {
+    const a = document.createElement('a');
+    a.href = '#';
+    a.dataset.slide = i;
+    a.addEventListener('click', function(e) {
+      e.preventDefault();
+      scrollToPage(i);
+    });
+    nav.appendChild(a);
+  }
+
+  // Observe slide-1 for nav dot 1
+  const heroObs = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
+        document.querySelectorAll('.nav a').forEach(a => a.classList.remove('active'));
+        const dot1 = document.querySelector('.nav a[data-slide="1"]');
+        if (dot1) dot1.classList.add('active');
+      }
+    });
+  }, { threshold: 0.2 });
+  const slide1el = document.getElementById('slide-1');
+  if (slide1el) heroObs.observe(slide1el);
+
+  // ===== SCROLL-DRIVEN PAGE TRANSITIONS =====
+  const wrapper = document.getElementById('app-scroll-wrapper');
+  const pages = document.querySelectorAll('.app-page');
+  const pageNumEl = document.getElementById('page-num');
+  const totalPages = pages.length; // 11 pages (2-12)
+  let currentPage = 0;
+  let typingTriggered = false;
+
+  function scrollToPage(pageNum) {
+    // pageNum is 2-12, map to scroll position
+    const idx = pageNum - 2; // 0-10
+    if (!wrapper) return;
+    const wrapperRect = wrapper.getBoundingClientRect();
+    const wrapperTop = wrapper.offsetTop;
+    const scrollRange = wrapper.scrollHeight - window.innerHeight;
+    const targetScroll = wrapperTop + (scrollRange * idx / (totalPages - 1));
+    window.scrollTo({ top: targetScroll, behavior: 'smooth' });
+  }
+
+  function updateActivePage() {
+    if (!wrapper) return;
+    const wrapperTop = wrapper.offsetTop;
+    const scrollY = window.scrollY || window.pageYOffset;
+    const relativeScroll = scrollY - wrapperTop;
+    const scrollRange = wrapper.scrollHeight - window.innerHeight;
+
+    // Before wrapper
+    if (relativeScroll < 0) {
+      // Deactivate all pages if we're above the wrapper
+      if (currentPage !== -1) {
+        pages.forEach(p => { p.classList.remove('active', 'prev'); });
+        // But keep page 0 active if partially visible
+        if (relativeScroll > -window.innerHeight * 0.5) {
+          pages[0].classList.add('active');
+          updateNavDot(2);
+          updatePageCounter(2);
+        }
+        currentPage = -1;
+      }
+      return;
+    }
+
+    // Calculate which page should be active (0-indexed)
+    const progress = Math.max(0, Math.min(1, relativeScroll / scrollRange));
+    const pageIndex = Math.round(progress * (totalPages - 1));
+
+    if (pageIndex !== currentPage) {
+      // Remove all classes
+      pages.forEach(p => { p.classList.remove('active', 'prev'); });
+
+      // Set prev (the page we're leaving)
+      if (currentPage >= 0 && currentPage < totalPages && currentPage < pageIndex) {
+        pages[currentPage].classList.add('prev');
+      }
+
+      // Set active
+      pages[pageIndex].classList.add('active');
+      currentPage = pageIndex;
+
+      const pageNum = pageIndex + 2; // data-page value
+      updateNavDot(pageNum);
+      updatePageCounter(pageNum);
+
+      // Trigger typing animation on page 2 (index 0)
+      if (pageIndex === 0 && !typingTriggered) {
+        typingTriggered = true;
+        const typed = pages[0].querySelector('.typed');
+        if (typed && !typed.classList.contains('animate')) {
+          setTimeout(() => {
+            typed.classList.add('animate');
+            setTimeout(() => typed.classList.add('done'), 2000);
+          }, 800);
+        }
+      }
+    }
+  }
+
+  function updateNavDot(pageNum) {
+    document.querySelectorAll('.nav a').forEach(a => a.classList.remove('active'));
+    const dot = document.querySelector(`.nav a[data-slide="${pageNum}"]`);
+    if (dot) dot.classList.add('active');
+  }
+
+  function updatePageCounter(pageNum) {
+    if (pageNumEl) {
+      pageNumEl.textContent = String(pageNum).padStart(2, '0');
+    }
+  }
+
+  // Throttled scroll listener
+  let ticking = false;
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      requestAnimationFrame(() => {
+        updateActivePage();
+        ticking = false;
+      });
+      ticking = true;
+    }
+  });
+
+  // Initial state
+  updateActivePage();
+
+  // ===== DEVICE FRAME VISIBILITY =====
+  const deviceFrame = document.querySelector('.app-device-frame');
+  const phoneContainer = document.querySelector('.phone-container');
+  const wrapperObs = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        deviceFrame.classList.add('visible');
+        if (phoneContainer) phoneContainer.style.opacity = '0';
+      } else {
+        // Only hide if we're above the wrapper (scrolled back to slide 1)
+        const rect = entry.boundingClientRect;
+        if (rect.top > 0) {
+          deviceFrame.classList.remove('visible');
+          if (phoneContainer) phoneContainer.style.opacity = '1';
+        }
+      }
+    });
+  }, { threshold: 0.01 });
+  if (wrapper) wrapperObs.observe(wrapper);
+
+  // ===== AUDIO SYSTEM =====
+  let audioCtx = null;
+  let droneGain = null;
+  let masterGain = null;
+  let audioStarted = false;
+
+  let bootGain = null; // louder, for boot/unlock sounds
+  function initAudio() {
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    masterGain = audioCtx.createGain();
+    masterGain.gain.value = 0.006; // ambient very quiet
+    masterGain.connect(audioCtx.destination);
+    bootGain = audioCtx.createGain();
+    bootGain.gain.value = 0.12; // boot sounds moderate
+    bootGain.connect(audioCtx.destination);
+  }
+
+  // --- DYSTOPIAN MELODY + DRONE ---
+  function startDrone() {
+    droneGain = audioCtx.createGain();
+    droneGain.gain.value = 0;
+    droneGain.connect(masterGain);
+
+    // === SUB DRONE LAYER (always present) ===
+    const sub = audioCtx.createOscillator();
+    sub.type = 'sine';
+    sub.frequency.value = 55; // A1
+    const subG = audioCtx.createGain();
+    subG.gain.value = 0.09;
+    sub.connect(subG);
+    subG.connect(droneGain);
+    sub.start();
+
+    // Detuned sub for unease
+    const sub2 = audioCtx.createOscillator();
+    sub2.type = 'sine';
+    sub2.frequency.value = 55.8;
+    const sub2G = audioCtx.createGain();
+    sub2G.gain.value = 0.04;
+    sub2.connect(sub2G);
+    sub2G.connect(droneGain);
+    sub2.start();
+
+    // === DELAY/REVERB for melody ===
+    const delay = audioCtx.createDelay(2.0);
+    delay.delayTime.value = 1.2;
+    const feedback = audioCtx.createGain();
+    feedback.gain.value = 0.35;
+    const delayFilter = audioCtx.createBiquadFilter();
+    delayFilter.type = 'lowpass';
+    delayFilter.frequency.value = 800;
+    delay.connect(delayFilter);
+    delayFilter.connect(feedback);
+    feedback.connect(delay);
+    delay.connect(droneGain);
+
+    // Second delay (longer, quieter)
+    const delay2 = audioCtx.createDelay(4.0);
+    delay2.delayTime.value = 2.8;
+    const feedback2 = audioCtx.createGain();
+    feedback2.gain.value = 0.2;
+    const delayFilter2 = audioCtx.createBiquadFilter();
+    delayFilter2.type = 'lowpass';
+    delayFilter2.frequency.value = 500;
+    delay2.connect(delayFilter2);
+    delayFilter2.connect(feedback2);
+    feedback2.connect(delay2);
+    delay2.connect(droneGain);
+
+    // Melody bus
+    const melodyBus = audioCtx.createGain();
+    melodyBus.gain.value = 1.0;
+    melodyBus.connect(droneGain);
+    melodyBus.connect(delay);
+    melodyBus.connect(delay2);
+
+    // === MELODY: A minor dystopian sequence ===
+    // Notes in Hz - Am scale with chromatic tension
+    // A2=110, B2=123.47, C3=130.81, D3=146.83, E3=164.81, F3=174.61, G3=196, A3=220
+    // Ab2=103.83 (dissonant), Eb3=155.56 (dissonant), Bb2=116.54
+    const phrases = [
+      // Phrase 1: descending lament
+      [220, 196, 174.61, 164.81, null, 146.83, 130.81, null],
+      // Phrase 2: with chromatic tension
+      [164.81, 174.61, 155.56, 146.83, null, 130.81, 110, null],
+      // Phrase 3: rising unease
+      [110, 130.81, 146.83, 155.56, null, 164.81, 220, null],
+      // Phrase 4: sparse, broken
+      [220, null, 174.61, null, 146.83, null, 103.83, 110],
+      // Phrase 5: high lament
+      [330, 293.66, null, 261.63, 246.94, null, 220, null],
+      // Phrase 6: minimal
+      [164.81, null, null, 130.81, null, null, 110, null],
+      // Phrase 7: dissonant cluster
+      [220, 207.65, null, 196, null, 174.61, 155.56, null],
+      // Phrase 8: resolution that never resolves
+      [130.81, 146.83, 164.81, null, 155.56, 146.83, null, 116.54],
+    ];
+
+    let phraseIndex = 0;
+    let noteIndex = 0;
+    let melodyStarted = false;
+
+    function playMelodyNote(freq) {
+      const now = audioCtx.currentTime;
+
+      // Main tone
+      const osc = audioCtx.createOscillator();
+      osc.type = 'triangle';
+      osc.frequency.value = freq;
+      const g = audioCtx.createGain();
+      g.gain.setValueAtTime(0, now);
+      g.gain.linearRampToValueAtTime(0.065, now + 0.15);
+      g.gain.setValueAtTime(0.065, now + 0.8);
+      g.gain.exponentialRampToValueAtTime(0.001, now + 2.5);
+      osc.connect(g);
+      g.connect(melodyBus);
+      osc.start(now);
+      osc.stop(now + 2.5);
+
+      // Ghost octave above (very quiet)
+      const ghost = audioCtx.createOscillator();
+      ghost.type = 'sine';
+      ghost.frequency.value = freq * 2;
+      const ghostG = audioCtx.createGain();
+      ghostG.gain.setValueAtTime(0, now);
+      ghostG.gain.linearRampToValueAtTime(0.012, now + 0.3);
+      ghostG.gain.exponentialRampToValueAtTime(0.001, now + 3.0);
+      ghost.connect(ghostG);
+      ghostG.connect(melodyBus);
+      ghost.start(now);
+      ghost.stop(now + 3.0);
+
+      // Occasional fifth harmony (every ~3rd note, random)
+      if (Math.random() < 0.3) {
+        const fifth = audioCtx.createOscillator();
+        fifth.type = 'sine';
+        fifth.frequency.value = freq * 1.498; // slightly detuned fifth
+        const fifthG = audioCtx.createGain();
+        fifthG.gain.setValueAtTime(0, now + 0.5);
+        fifthG.gain.linearRampToValueAtTime(0.02, now + 0.8);
+        fifthG.gain.exponentialRampToValueAtTime(0.001, now + 2.8);
+        fifth.connect(fifthG);
+        fifthG.connect(melodyBus);
+        fifth.start(now);
+        fifth.stop(now + 2.8);
+      }
+    }
+
+    function melodyStep() {
+      if (audioCtx.state !== 'running') {
+        setTimeout(melodyStep, 1000);
+        return;
+      }
+
+      const phrase = phrases[phraseIndex % phrases.length];
+      const note = phrase[noteIndex];
+
+      if (note !== null) {
+        playMelodyNote(note);
+      }
+
+      noteIndex++;
+      if (noteIndex >= phrase.length) {
+        noteIndex = 0;
+        phraseIndex++;
+        // Longer pause between phrases
+        setTimeout(melodyStep, 2800 + Math.random() * 2000);
+      } else {
+        // Time between notes: 1.5-2.5 seconds, slightly random
+        const interval = 1500 + Math.random() * 1000;
+        setTimeout(melodyStep, interval);
+      }
+    }
+
+    // Start melody after drone fades in
+    setTimeout(() => {
+      melodyStarted = true;
+      melodyStep();
+    }, 5000);
+
+    // Fade in drone over 4 seconds
+    droneGain.gain.setValueAtTime(0, audioCtx.currentTime);
+    droneGain.gain.linearRampToValueAtTime(1, audioCtx.currentTime + 4);
+  }
+
+  // --- BOOT SOUNDS (use bootGain — louder) ---
+  function playBootBeep() {
+    const osc = audioCtx.createOscillator();
+    osc.type = 'sine';
+    osc.frequency.value = 880;
+    const g = audioCtx.createGain();
+    g.gain.setValueAtTime(0.15, audioCtx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.4);
+    osc.connect(g);
+    g.connect(bootGain);
+    osc.start();
+    osc.stop(audioCtx.currentTime + 0.4);
+  }
+
+  function playBootLoading() {
+    const osc = audioCtx.createOscillator();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(220, audioCtx.currentTime);
+    osc.frequency.linearRampToValueAtTime(440, audioCtx.currentTime + 1.5);
+    const g = audioCtx.createGain();
+    g.gain.setValueAtTime(0.05, audioCtx.currentTime);
+    g.gain.linearRampToValueAtTime(0.1, audioCtx.currentTime + 1.2);
+    g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 1.8);
+    osc.connect(g);
+    g.connect(bootGain);
+    osc.start();
+    osc.stop(audioCtx.currentTime + 1.8);
+  }
+
+  function playBootComplete() {
+    [660, 880].forEach((freq, i) => {
+      const osc = audioCtx.createOscillator();
+      osc.type = 'sine';
+      osc.frequency.value = freq;
+      const g = audioCtx.createGain();
+      g.gain.setValueAtTime(0, audioCtx.currentTime + i * 0.15);
+      g.gain.linearRampToValueAtTime(0.12, audioCtx.currentTime + i * 0.15 + 0.05);
+      g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + i * 0.15 + 0.6);
+      osc.connect(g);
+      g.connect(bootGain);
+      osc.start(audioCtx.currentTime + i * 0.15);
+      osc.stop(audioCtx.currentTime + i * 0.15 + 0.6);
+    });
+  }
+
+  // --- GLITCH SOUND ---
+  function playGlitchNoise() {
+    const bufferSize = audioCtx.sampleRate * 0.08;
+    const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+    const data = buffer.getChannelData(0);
+    for (let i = 0; i < bufferSize; i++) {
+      data[i] = (Math.random() * 2 - 1) * 0.3;
+    }
+    const source = audioCtx.createBufferSource();
+    source.buffer = buffer;
+    const g = audioCtx.createGain();
+    g.gain.setValueAtTime(0.08, audioCtx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.08);
+    // Bandpass for more digital feel
+    const filter = audioCtx.createBiquadFilter();
+    filter.type = 'bandpass';
+    filter.frequency.value = 3000;
+    filter.Q.value = 2;
+    source.connect(filter);
+    filter.connect(g);
+    g.connect(masterGain);
+    source.start();
+  }
+
+  // --- UI BLIP (boot sequence — uses bootGain) ---
+  function playBlip(freq = 1200) {
+    const osc = audioCtx.createOscillator();
+    osc.type = 'sine';
+    osc.frequency.value = freq;
+    const g = audioCtx.createGain();
+    g.gain.setValueAtTime(0.06, audioCtx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.12);
+    osc.connect(g);
+    g.connect(bootGain);
+    osc.start();
+    osc.stop(audioCtx.currentTime + 0.12);
+  }
+
+  // --- NOTIFICATION SOUND (boot sequence — uses bootGain) ---
+  function playNotif(isWarning = false) {
+    const freqs = isWarning ? [440, 330] : [660, 880, 770];
+    freqs.forEach((freq, i) => {
+      const osc = audioCtx.createOscillator();
+      osc.type = 'sine';
+      osc.frequency.value = freq;
+      const g = audioCtx.createGain();
+      const t = audioCtx.currentTime + i * 0.1;
+      g.gain.setValueAtTime(0.08, t);
+      g.gain.exponentialRampToValueAtTime(0.001, t + 0.25);
+      osc.connect(g);
+      g.connect(bootGain);
+      osc.start(t);
+      osc.stop(t + 0.25);
+    });
+  }
+
+  // --- SCROLL REVEAL SOUND ---
+  function playRevealTone(slideNum) {
+    // Each slide gets a slightly different pitch
+    const baseFreq = 200 + (slideNum * 30);
+    const osc = audioCtx.createOscillator();
+    osc.type = 'triangle';
+    osc.frequency.value = baseFreq;
+    const g = audioCtx.createGain();
+    g.gain.setValueAtTime(0.04, audioCtx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.8);
+    osc.connect(g);
+    g.connect(masterGain);
+    osc.start();
+    osc.stop(audioCtx.currentTime + 0.8);
+  }
+
+  // --- RANDOM AMBIENT GLITCHES ---
+  function scheduleRandomGlitches() {
+    function doGlitch() {
+      if (audioCtx && audioCtx.state === 'running') {
+        playGlitchNoise();
+      }
+      // Next glitch in 8-20 seconds
+      setTimeout(doGlitch, 8000 + Math.random() * 12000);
+    }
+    setTimeout(doGlitch, 6000);
+  }
+
+  // --- TAP TO ENTER ---
+  const tapOverlay = document.getElementById('tap-overlay');
+  tapOverlay.addEventListener('click', function startExperience() {
+    tapOverlay.removeEventListener('click', startExperience);
+
+    initAudio();
+    audioStarted = true;
+
+    // Tap sound
+    playBlip(1400);
+
+    // Fade out overlay
+    tapOverlay.style.opacity = '0';
+    tapOverlay.style.visibility = 'hidden';
+    setTimeout(() => tapOverlay.remove(), 1000);
+
+    // Start drone
+    startDrone();
+
+    // Boot sequence sounds (synced with CSS animations)
+    setTimeout(() => playBootBeep(), 500);       // boot logo appears
+    setTimeout(() => playBootLoading(), 2200);    // loading bar
+    setTimeout(() => playBootComplete(), 4000);   // UI appears
+
+    // Notification sounds synced with slide 1 animations
+    setTimeout(() => playNotif(false), 6800);     // first notification
+    setTimeout(() => playNotif(true), 8500);      // warning notification
+
+    // Start ambient glitches
+    scheduleRandomGlitches();
+  });
+
+  // Scroll sounds removed — only melody + boot + glitch remain
+</script>
+</body>
+</html>
